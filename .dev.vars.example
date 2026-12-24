@@ -1,0 +1,14 @@
+# ==============================================================================
+# LOCAL CLOUDFLARE WORKERS VARIABLES EXAMPLE (.dev.vars)
+# Copy this file to .dev.vars for local `wrangler dev` / `npm run preview`.
+# NEVER commit .dev.vars or real secrets to Git!
+# For production, set secrets via `wrangler secret put <NAME>` or Cloudflare Dashboard.
+# ==============================================================================
+
+NEXTJS_ENV=development
+
+# Contact Form Email Delivery (Resend — https://resend.com)
+# Leave empty to keep the honest 503 unconfigured status locally.
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+CONTACT_FROM_EMAIL=onboarding@resend.dev

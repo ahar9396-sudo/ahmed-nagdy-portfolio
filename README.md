@@ -35,11 +35,19 @@ Visit `http://localhost:3000`.
 ## Scripts
 
 ```bash
-npm run dev        # Development server
-npm run typecheck  # TypeScript check
-npm run lint       # ESLint check
-npm run build      # Production build
-npm run start      # Start production server
+npm run dev         # Local Next.js development server
+npm run typecheck   # TypeScript check
+npm run lint        # ESLint check
+npm run build       # Standard Next.js production build (Vercel-compatible)
+npm run start       # Start Next.js production server
+
+# Cloudflare Workers (OpenNext)
+npm run build:cf    # Build Worker bundle & static assets into .open-next/
+npm run preview     # Build & run local Cloudflare Workers preview (workerd)
+npm run preview:cf  # Run local Workers preview without rebuilding
+npm run deploy      # Build & deploy to Cloudflare Workers (when approved)
+npm run upload      # Build & upload a Worker version without activating traffic
+npm run cf-typegen  # Generate CloudflareEnv TypeScript types
 ```
 
 ## Documentation
@@ -47,6 +55,13 @@ npm run start      # Start production server
 - [Asset Inventory](docs/ASSET_INVENTORY.md)
 - [Deployment & DNS Guide](docs/DEPLOYMENT.md)
 - [Pre-Deployment & Preview Checklist](docs/PRE_DEPLOYMENT_CHECKLIST.md)
+
+## Cloudflare Workers Notes
+
+- Configured with `@opennextjs/cloudflare` (`1.21.2`) and `wrangler` (`4.177.0`) via `wrangler.jsonc`, `open-next.config.ts`, and `public/_headers`.
+- Uses `nodejs_compat` + `global_fetch_strictly_public` (`compatibility_date: 2026-11-10`).
+- Local secrets belong in `.dev.vars` (see `.dev.vars.example`); production secrets should be added via `wrangler secret put <NAME>`.
+- Existing `vercel.json` is preserved for dual-platform compatibility.
 
 ## Vercel & Media Notes
 
