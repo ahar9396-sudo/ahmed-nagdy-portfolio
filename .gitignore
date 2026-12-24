@@ -1,0 +1,36 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js & Vercel
+/.next/
+/out/
+/.vercel/
+
+# Production
+/build
+
+# Env files (keep only .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Keys & certificates
+*.pem
+*.key
+*.p12
+*.jks
+
+# Misc
+.DS_Store
+Thumbs.db
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+next-env.d.ts
+
+# Optional: all 36 web-optimized MP4s total ~69 MB (max 4.92 MB each), safe for GitHub & Vercel.
+# Uncomment the line below only if migrating videos to external CDN (Cloudflare R2 / Vimeo):
+# /public/media/videos/
