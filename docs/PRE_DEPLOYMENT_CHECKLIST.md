@@ -33,17 +33,12 @@
   - Hero showreel + case study video playback + muted desktop hover preview
   - Mobile (`390px` / `360px`), tablet (`768px`), and desktop (`1280px` / `1440px`)
 
-## 3. Resend Email Delivery (Contact Form)
+## 3. WhatsApp-Direct Contact Form
 
-- [ ] Create/sign in at [resend.com](https://resend.com)
-- [ ] Add domain `ahmednagdy.online` under **Domains**
-- [ ] Add the SPF / DKIM DNS records shown by Resend at your DNS provider *(when ready)*
-- [ ] Create an API key with sending access
-- [ ] Add to Vercel **Environment Variables** (Preview & Production):
-  - `RESEND_API_KEY` = *(your key)*
-  - `CONTACT_TO_EMAIL` = *(inbox receiving inquiries)*
-  - `CONTACT_FROM_EMAIL` = `portfolio@ahmednagdy.online` *(verified sender)*
-- [ ] Redeploy and send one live test message from `/contact`
+- [ ] No email API keys or server-side secrets are required
+- [ ] Confirm `/contact` validates Name, Email, and Project Details in both EN and AR
+- [ ] Confirm submitting opens `https://wa.me/201032521980?text=ENCODED_MESSAGE` in a new tab with multiline fields intact
+- [ ] Confirm the UI shows an honest notice stating the message is ready in WhatsApp (not sent automatically) plus a clickable fallback link
 
 ## 4. Custom Domain, WWW Redirect & HTTPS (`ahmednagdy.online`)
 

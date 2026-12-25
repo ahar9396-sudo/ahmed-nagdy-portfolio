@@ -9,7 +9,7 @@ Bilingual (English LTR / Arabic RTL) portfolio website for **Ahmed Nagdy**, Vide
 - **Motion System**: GSAP + ScrollTrigger reveals, clip-path entrances, Lenis smooth scrolling (desktop), magnetic CTAs, lightweight parallax ambient grid canvas, custom desktop cursor, fast branded preloader, and full `prefers-reduced-motion` support.
 - **Real Supplied Media**: 36 web-optimized H.264 `+faststart` videos (69 MB total, down from 1.05 GB raw masters) and 36 crisp poster images across 8 real case study collections.
 - **SEO & Accessibility**: Metadata, Open Graph, Twitter cards, JSON-LD `Person` schema, `sitemap.xml`, `robots.txt`, canonical URLs, custom 404 page, and accessible semantic markup.
-- **Secure Contact API**: Zod validation, honeypot spam protection, per-IP rate limiting, and Resend email delivery integration via `/api/contact`.
+- **WhatsApp-Direct Contact Form**: Client-side validated bilingual (EN / AR) inquiry form with hidden honeypot spam protection that composes a structured multiline message encoded via `encodeURIComponent()` and opens `https://wa.me/201032521980` in a new tab (with a direct fallback link and honest notice that the message is ready to send inside WhatsApp, not sent automatically).
 
 ## Pages
 
@@ -19,8 +19,7 @@ Bilingual (English LTR / Arabic RTL) portfolio website for **Ahmed Nagdy**, Vide
 | `/about` | Full profile, portrait, creative philosophy, approach, skills, experience timeline & toolkit |
 | `/projects` | Filterable project archive (All, Commercial & Automotive, Medical & Healthcare, Events & Corporate, Motion Graphics, Food & Social) |
 | `/projects/[slug]` | Dedicated case study page with interactive multi-clip video player, overview, direction, process, deliverables & related work |
-| `/contact` | Validated bilingual contact form & verified channels |
-| `/api/contact` | Server-side POST handler with Resend integration |
+| `/contact` | Validated bilingual WhatsApp-direct contact form & verified contact details |
 
 ## Local Development
 
@@ -68,4 +67,4 @@ npm run cf-typegen  # Generate CloudflareEnv TypeScript types
 - `vercel.json` sets immutable caching for `/media/*`, stale-while-revalidate caching for `/brand/*`, and security headers.
 - All 36 web-optimized MP4s total `69.01 MB` (max single file: `4.92 MB`), well inside GitHub and Vercel limits.
 - Optional external CDN support is built in via `NEXT_PUBLIC_VIDEO_BASE_URL`, and Vimeo embeds are supported per video via `vimeoId`.
-- The `/api/contact` route requires `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in environment variables; until configured it returns an honest `503 unconfigured` response.
+- The contact form works client-side via WhatsApp (`https://wa.me/201032521980`) with no email API credentials, secrets, or server-side contact route required.

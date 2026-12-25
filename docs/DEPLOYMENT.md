@@ -7,7 +7,6 @@ This project is a Next.js 15 App Router application ready for production deploym
 - GitHub / GitLab / Bitbucket repository containing this project.
 - Vercel account connected to the repository.
 - Domain `ahmednagdy.online` DNS access (do **not** modify DNS until ready).
-- Resend account (`https://resend.com`) for live contact form delivery.
 
 ## 2. Environment Variables
 
@@ -16,9 +15,6 @@ Configure these in **Vercel → Project Settings → Environment Variables** (se
 | Variable | Required | Description |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Yes | `https://ahmednagdy.online` |
-| `RESEND_API_KEY` | For live form | API key from Resend dashboard |
-| `CONTACT_TO_EMAIL` | For live form | Inbox where inquiries should arrive |
-| `CONTACT_FROM_EMAIL` | For live form | Verified sender address (e.g. `portfolio@ahmednagdy.online`) |
 | `NEXT_PUBLIC_VIDEO_BASE_URL` | Optional | External CDN base URL (e.g. Cloudflare R2 `https://media.ahmednagdy.online`) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Public email shown on Contact page & Footer |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional | Verified WhatsApp number |
@@ -51,12 +47,14 @@ Add the exact DNS records Vercel displays at your registrar:
 
 Vercel automatically provisions HTTPS (Let's Encrypt TLS).
 
-## 5. Contact Form Activation (Resend)
+## 5. Contact Form (WhatsApp-Direct)
 
-1. Verify `ahmednagdy.online` in Resend (**Domains → Add Domain**), adding the provided SPF/DKIM DNS records.
-2. Generate an API key with sending permission.
-3. Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` in Vercel, then redeploy.
-4. Submit a test inquiry from `/contact` and confirm arrival.
+No email API provider or secret environment variables are required for `/contact`.
+
+- Submitting the form validates required fields client-side (Name, Email, and Project Details, plus a hidden honeypot field).
+- It builds a localized EN/AR multiline message containing Name, Email, optional Company/Brand, Service, and Project Details encoded via `encodeURIComponent()`.
+- It opens `https://wa.me/201032521980?text=ENCODED_MESSAGE` in a new tab and displays an honest confirmation notice explaining the message is ready to review and send inside WhatsApp (not sent automatically), along with a clickable fallback link in case pop-ups are blocked.
+- Test one submission in both English and Arabic on desktop and mobile to confirm the prefilled text opens cleanly in WhatsApp.
 
 ## 6. Post-Deployment Verification Checklist
 
@@ -66,6 +64,6 @@ Vercel automatically provisions HTTPS (Let's Encrypt TLS).
 - [ ] All 8 project case studies and videos play cleanly on desktop & mobile
 - [ ] `/sitemap.xml` and `/robots.txt` return `200 OK`
 - [ ] Open Graph preview renders `og-image.jpg` properly on LinkedIn / WhatsApp / X
-- [ ] Contact form delivers a live test email
+- [ ] Contact form opens WhatsApp (`https://wa.me/201032521980`) with the properly encoded EN/AR multiline message and shows the fallback link
 - [ ] Custom `/404` page renders correctly for missing routes
 - [ ] Lighthouse mobile & desktop audits reviewed

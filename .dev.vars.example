@@ -7,8 +7,6 @@
 
 NEXTJS_ENV=development
 
-# Contact Form Email Delivery (Resend — https://resend.com)
-# Leave empty to keep the honest 503 unconfigured status locally.
-RESEND_API_KEY=
-CONTACT_TO_EMAIL=
-CONTACT_FROM_EMAIL=onboarding@resend.dev
+# Contact Form (WhatsApp-Direct)
+# The /contact form runs entirely client-side and opens https://wa.me/201032521980
+# with an encoded multiline EN/AR message — no email API credentials are required.
