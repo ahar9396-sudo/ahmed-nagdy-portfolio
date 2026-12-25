@@ -27,7 +27,11 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
-  font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-archivo), system-ui, -apple-system, sans-serif;
+}
+
+html[dir='ltr'] .font-display {
+  font-variation-settings: 'wdth' 110;
 }
 
 html[dir='rtl'] body,
@@ -37,7 +41,7 @@ html[lang='ar'] body {
 
 html[dir='rtl'] .font-display {
   letter-spacing: 0 !important;
-  line-height: 1.18 !important;
+  line-height: 1.24 !important;
 }
 
 /* Editorial selection */
@@ -117,6 +121,47 @@ html[dir='rtl'] .font-display {
 :focus-visible {
   outline: 2px solid #60a5fa;
   outline-offset: 3px;
+}
+
+/* Seamless infinite leftward logo marquee (never purged by Tailwind) */
+@keyframes an-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.logo-marquee-mask {
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 10%, rgb(0, 0, 0) 90%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 10%, rgb(0, 0, 0) 90%, rgba(0, 0, 0, 0) 100%);
+}
+
+.logo-marquee-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: an-marquee-left 40s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-mask {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .logo-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    transform: none;
+  }
+  .logo-marquee-clone {
+    display: none !important;
+  }
 }
 
 /* Custom corner reticle ticks */

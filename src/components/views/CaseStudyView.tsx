@@ -165,7 +165,11 @@ export function CaseStudyView({
                   >
                     <div
                       className={`relative overflow-hidden bg-[#080B12] ${
-                        vid.aspect === '16:9' ? 'aspect-video' : 'aspect-[4/5]'
+                        vid.aspect === '16:9'
+                          ? 'aspect-video'
+                          : vid.aspect === '1:1'
+                          ? 'aspect-square'
+                          : 'aspect-[4/5]'
                       }`}
                     >
                       <img

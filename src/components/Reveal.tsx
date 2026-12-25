@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 24,
   className = '',
 }: {
   children: React.ReactNode;
@@ -25,19 +25,22 @@ export function Reveal({
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       el.style.opacity = '1';
       el.style.transform = 'none';
+      el.style.filter = 'none';
       return;
     }
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
-        { opacity: 0, y },
+        { opacity: 0, y, filter: 'blur(4px)' },
         {
           opacity: 1,
           y: 0,
-          duration: 0.62,
+          filter: 'blur(0px)',
+          duration: 0.68,
           delay,
           ease: 'power3.out',
+          clearProps: 'filter',
           scrollTrigger: {
             trigger: el,
             start: 'top 93%',

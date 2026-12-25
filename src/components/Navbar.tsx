@@ -39,6 +39,8 @@ export function Navbar() {
     { href: '/about', label: t.nav.about },
     { href: '/projects', label: t.nav.projects },
     { href: '/#services', label: t.nav.services },
+    { href: '/#how-i-work', label: t.nav.howIWork },
+    { href: '/#faq', label: t.nav.faq },
     { href: '/contact', label: t.nav.contact },
   ];
 
@@ -84,12 +86,14 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative px-4 py-2 text-xs font-medium tracking-[0.06em] transition-colors ${
+                className={`relative whitespace-nowrap px-2.5 py-2 text-xs font-medium transition-colors xl:px-3.5 ${
+                  isArabic ? 'tracking-normal' : 'tracking-[0.04em]'
+                } ${
                   isActive(item.href)
                     ? 'text-white'
                     : 'text-ink-secondary hover:text-white'
@@ -97,7 +101,7 @@ export function Navbar() {
               >
                 {item.label}
                 {isActive(item.href) && (
-                  <span className="absolute inset-x-4 bottom-0.5 h-[1.5px] bg-accent-primary" />
+                  <span className="absolute inset-x-3 bottom-0.5 h-[1.5px] bg-accent-primary" />
                 )}
               </Link>
             ))}
@@ -149,7 +153,7 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className={`group flex items-baseline justify-between border-b border-white/[0.07] py-4 text-3xl font-bold tracking-tight transition-colors ${
+              className={`group flex items-baseline justify-between border-b border-white/[0.07] py-3.5 text-2xl font-bold tracking-tight transition-colors sm:text-3xl ${
                 isActive(item.href) ? 'text-accent-secondary' : 'text-white hover:text-accent-secondary'
               }`}
             >

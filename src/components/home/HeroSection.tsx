@@ -25,32 +25,38 @@ export function HeroSection() {
         tl.fromTo(
           '.hero-eyebrow',
           { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.5, stagger: 0.06 }
+          { opacity: 1, y: 0, duration: 0.48, stagger: 0.06 }
         )
           .fromTo(
             '.hero-line',
-            { clipPath: 'inset(0% 0% 100% 0%)', yPercent: 65, opacity: 0 },
+            { clipPath: 'inset(0% 0% 100% 0%)', yPercent: 60, opacity: 0 },
             {
               clipPath: 'inset(0% 0% 0% 0%)',
               yPercent: 0,
               opacity: 1,
-              duration: 0.88,
-              stagger: 0.11,
+              duration: 0.84,
+              stagger: 0.1,
               ease: 'expo.out',
             },
-            '-=0.28'
+            '-=0.25'
           )
           .fromTo(
             '.hero-sub',
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.62 },
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 0.56 },
             '-=0.45'
           )
           .fromTo(
             '.hero-cta',
             { opacity: 0, y: 14 },
-            { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 },
-            '-=0.38'
+            { opacity: 1, y: 0, duration: 0.46, stagger: 0.08 },
+            '-=0.35'
+          )
+          .fromTo(
+            '.hero-stats',
+            { opacity: 0, y: 12 },
+            { opacity: 1, y: 0, duration: 0.52 },
+            '-=0.28'
           )
           .fromTo(
             '.hero-reel-stage',
@@ -59,16 +65,16 @@ export function HeroSection() {
               clipPath: 'inset(0% 0% 0% 0%)',
               opacity: 1,
               scale: 1,
-              duration: 0.9,
+              duration: 0.88,
               ease: 'expo.out',
             },
-            '-=0.72'
+            '-=0.78'
           )
           .fromTo(
             '.hero-hud',
             { opacity: 0, y: 8 },
-            { opacity: 1, y: 0, duration: 0.5 },
-            '-=0.4'
+            { opacity: 1, y: 0, duration: 0.45 },
+            '-=0.35'
           );
       }, el);
       return ctx;
@@ -115,21 +121,10 @@ export function HeroSection() {
 
       {/* Main Hero Grid */}
       <div className="relative z-10 mx-auto grid w-full max-w-[1400px] flex-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12">
-        {/* Typography Column */}
+        {/* Typography & Storytelling Column */}
         <div className="min-w-0 lg:col-span-8">
-          {/* Eyebrow & Status */}
-          <div className="hero-eyebrow mb-5 flex flex-wrap items-center gap-3 sm:gap-4">
-            <span className="inline-flex items-center gap-2 rounded-sm border border-accent-secondary/25 bg-accent-primary/10 px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-accent-secondary">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-secondary" />
-              {t.hero.hudStatus}
-            </span>
-            <span className="font-mono text-[10px] tracking-[0.18em] text-ink-secondary">
-              {t.hero.eyebrow}
-            </span>
-          </div>
-
-          {/* Identity Strip with Original AN Artwork */}
-          <div className="hero-eyebrow mb-4 flex items-center gap-3">
+          {/* Identity Eyebrow */}
+          <div className="hero-eyebrow mb-4 flex flex-wrap items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-white/12 bg-[#101827]/70 p-1">
               <img
                 src="/brand/an-logo.png"
@@ -139,18 +134,21 @@ export function HeroSection() {
                 className="h-full w-auto"
               />
             </span>
-            <span className="h-px w-8 shrink-0 bg-accent-primary" />
-            <span className="text-[11px] font-semibold tracking-[0.16em] text-white/90 sm:text-xs">
-              {t.brand.name} — {t.brand.role}
+            <span dir="ltr" className="font-mono text-[10px] tracking-[0.18em] text-accent-secondary uppercase sm:text-[11px]">
+              {t.hero.eyebrow}
+            </span>
+            <span className="hidden items-center gap-1.5 rounded-sm border border-accent-secondary/25 bg-accent-primary/10 px-2.5 py-0.5 font-mono text-[9px] tracking-[0.16em] text-accent-secondary sm:inline-flex">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-secondary" />
+              {t.hero.hudStatus}
             </span>
           </div>
 
-          {/* Oversized Editorial Headline (Arabic-safe padding & mask wrapper) */}
+          {/* Dominant Storytelling Headline */}
           <h1
             className={`font-display font-bold text-white ${
               isArabic
-                ? 'text-[clamp(2.35rem,6vw,5.4rem)] leading-[1.22] tracking-normal'
-                : 'text-[clamp(2.55rem,6.8vw,6.4rem)] leading-[0.95] tracking-[-0.045em]'
+                ? 'text-[clamp(2rem,4.6vw,3.9rem)] leading-[1.24] tracking-normal'
+                : 'text-[clamp(2.25rem,4.9vw,4.5rem)] leading-[1.0] tracking-[-0.035em]'
             }`}
           >
             <span className={`block overflow-hidden ${isArabic ? 'py-1' : 'pb-1.5'}`}>
@@ -164,13 +162,13 @@ export function HeroSection() {
             </span>
           </h1>
 
-          {/* Subtitle */}
-          <p className="hero-sub mt-6 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+          {/* Concise Storytelling Lead */}
+          <p className="hero-sub mt-5 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base lg:text-[17px]">
             {t.hero.subtitle}
           </p>
 
           {/* CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
+          <div className="mt-7 flex flex-wrap items-center gap-3.5 sm:gap-4">
             <MagneticButton>
               <Link
                 href="/projects"
@@ -195,6 +193,38 @@ export function HeroSection() {
                 <span>{t.hero.ctaSecondary}</span>
               </Link>
             </MagneticButton>
+          </div>
+
+          {/* Compact Experience & Completed Video Statistics Capsule */}
+          <div className="hero-stats mt-7 inline-flex w-full max-w-[520px] flex-col rounded-2xl border border-white/[0.11] bg-[#101827]/70 px-5 py-3.5 backdrop-blur-md sm:w-auto sm:flex-row sm:items-center sm:rounded-full sm:px-7 sm:py-3.5">
+            <div className="flex items-center gap-3 sm:pe-6">
+              <span
+                dir="ltr"
+                className="font-display text-2xl font-bold leading-none text-accent-secondary sm:text-[26px]"
+              >
+                {t.hero.stats.experienceValue}
+              </span>
+              <span className="text-xs font-medium leading-snug text-white/85 sm:text-[13px]">
+                {t.hero.stats.experienceLabel}
+              </span>
+            </div>
+
+            <span
+              aria-hidden="true"
+              className="my-2.5 h-px w-full bg-white/12 sm:my-0 sm:h-7 sm:w-px"
+            />
+
+            <div className="flex items-center gap-3 sm:ps-6">
+              <span
+                dir="ltr"
+                className="font-display text-2xl font-bold leading-none text-white sm:text-[26px]"
+              >
+                {t.hero.stats.videosValue}
+              </span>
+              <span className="text-xs font-medium leading-snug text-white/85 sm:text-[13px]">
+                {t.hero.stats.videosLabel}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -245,7 +275,7 @@ export function HeroSection() {
         </div>
 
         <a
-          href="#about"
+          href="#projects"
           className="inline-flex items-center gap-2 text-white/75 transition-colors hover:text-accent-secondary"
         >
           <span>{t.hero.scrollHint}</span>

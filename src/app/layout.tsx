@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
-import { Space_Grotesk, IBM_Plex_Sans_Arabic, JetBrains_Mono } from 'next/font/google';
+import { Archivo, IBM_Plex_Sans_Arabic, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageProvider';
 import { SmoothScroll } from '@/components/SmoothScroll';
@@ -11,13 +11,16 @@ import { Footer } from '@/components/Footer';
 import { SITE_CONFIG, SITE_URL } from '@/lib/site';
 import type { Locale } from '@/lib/i18n/types';
 
-const spaceGrotesk = Space_Grotesk({
+// Exact verified open-source font from ezzeldinhassan.com (SIL OFL)
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-space-grotesk',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
+// Exact verified open-source Arabic font from abdulrazaq.framer.ai (SIL OFL)
+// (Ping AR + LT on that site is proprietary/commercial and cannot be embedded without a license)
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic'],
   weight: ['300', '400', '500', '600', '700'],
@@ -46,14 +49,16 @@ export const metadata: Metadata = {
     template: '%s | Ahmed Nagdy',
   },
   description:
-    'Bilingual portfolio of Ahmed Nagdy, a Video Editor & Motion Graphics Designer crafting commercial reels, healthcare campaigns, corporate promos, and motion systems.',
+    'Portfolio of Ahmed Nagdy, Video Editor & Motion Graphics Designer specializing in short-form reels, long-form videos, podcasts, cinematic films, documentaries, commercials, motion graphics, and color grading.',
   keywords: [
     'Ahmed Nagdy',
     'أحمد نجدي',
     'Video Editor',
     'Motion Graphics Designer',
-    'مونتير فيديو',
-    'مصمم موشن جرافيك',
+    'Long-Form Video Editing',
+    'Podcast Editing',
+    'Documentary Editing',
+    'Color Grading',
     'Commercial Reels',
     'Post-Production',
     'After Effects',
@@ -77,7 +82,7 @@ export const metadata: Metadata = {
     siteName: 'Ahmed Nagdy Portfolio',
     title: 'Ahmed Nagdy — Video Editor & Motion Graphics Designer',
     description:
-      'Crafting stories into motion. Commercial reels, healthcare campaigns, event films, and motion graphics.',
+      'Every story has its own rhythm. Short-form reels, long-form videos, podcasts, cinematic films, commercials, motion graphics, and color grading.',
     images: [
       {
         url: '/brand/og-image.jpg',
@@ -91,7 +96,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Ahmed Nagdy — Video Editor & Motion Graphics Designer',
     description:
-      'Crafting stories into motion. Bilingual portfolio showcasing video editing and motion graphics.',
+      'Every story has its own rhythm. Video Editing, Podcast Editing, Long-Form, Motion Graphics & Color Grading.',
     images: ['/brand/og-image.jpg'],
   },
   robots: {
@@ -127,6 +132,10 @@ export default async function RootLayout({
     image: `${SITE_URL}/brand/ahmed-portrait.jpg`,
     knowsAbout: [
       'Video Editing',
+      'Long-Form Video Editing',
+      'Podcast Editing',
+      'Cinematic Editing',
+      'Documentary Editing',
       'Motion Graphics',
       'Commercial Advertising',
       'Social Media Reels',
@@ -143,7 +152,7 @@ export default async function RootLayout({
     <html
       lang={initialLocale}
       dir={dir}
-      className={`${spaceGrotesk.variable} ${ibmPlexArabic.variable} ${jetbrainsMono.variable}`}
+      className={`${archivo.variable} ${ibmPlexArabic.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="bg-[#080B12] text-white antialiased selection:bg-accent-primary/40">

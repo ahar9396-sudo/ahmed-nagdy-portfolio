@@ -10,7 +10,10 @@ export function ContactCtaSection() {
   const { t, isArabic } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden border-t border-white/[0.07] bg-[#101827]/50 py-28 lg:py-36">
+    <section
+      id="contact-cta"
+      className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.07] bg-[#101827]/50 py-28 lg:py-36"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 tech-grid opacity-50"
@@ -25,10 +28,16 @@ export function ContactCtaSection() {
           <p className="font-mono text-[11px] tracking-[0.24em] text-accent-secondary">
             {t.contactSection.eyebrow}
           </p>
-          <h2 className="font-display mx-auto mt-5 max-w-3xl text-[clamp(2.3rem,5.4vw,4.7rem)] font-bold leading-[1.0] tracking-[-0.04em] text-white">
+          <h2
+            className={`font-display mx-auto mt-5 max-w-4xl font-bold text-white ${
+              isArabic
+                ? 'text-[clamp(2.1rem,5vw,4.1rem)] leading-[1.2] tracking-normal'
+                : 'text-[clamp(2.2rem,5.2vw,4.6rem)] leading-[1.0] tracking-[-0.04em]'
+            }`}
+          >
             {t.contactSection.heading}
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-secondary">
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
             {t.contactSection.subtitle}
           </p>
 
@@ -36,17 +45,23 @@ export function ContactCtaSection() {
             <MagneticButton>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-sm bg-accent-primary px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+                className="group inline-flex items-center gap-2 rounded-sm bg-accent-primary px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-blue-500 hover:shadow-[0_12px_30px_-10px_rgba(37,99,235,0.75)]"
               >
                 <span>{t.contactSection.ctaPrimary}</span>
-                <ArrowUpRight className={`h-4 w-4 ${isArabic ? '-scale-x-100' : ''}`} />
+                <ArrowUpRight
+                  className={`h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 ${
+                    isArabic
+                      ? '-scale-x-100 group-hover:-translate-x-0.5'
+                      : 'group-hover:translate-x-0.5'
+                  }`}
+                />
               </Link>
             </MagneticButton>
 
             <MagneticButton>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 rounded-sm border border-white/15 bg-white/[0.03] px-7 py-4 text-sm font-medium text-white transition-colors hover:border-accent-secondary/60 hover:bg-accent-primary/10"
+                className="inline-flex items-center gap-2 rounded-sm border border-white/15 bg-white/[0.03] px-7 py-4 text-sm font-medium text-white transition-colors duration-300 hover:border-accent-secondary/60 hover:bg-accent-primary/10"
               >
                 <span>{t.contactSection.ctaSecondary}</span>
               </Link>

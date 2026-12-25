@@ -8,7 +8,7 @@ import { useLanguage } from './LanguageProvider';
 interface VideoPlayerProps {
   slug: string;
   vimeoId?: string;
-  aspect: '9:16' | '16:9';
+  aspect: '9:16' | '16:9' | '1:1';
   title: string;
   autoPlayMuted?: boolean;
   priorityPoster?: boolean;
@@ -92,7 +92,12 @@ export function VideoPlayer({
     setProgress(pct);
   };
 
-  const aspectClass = aspect === '16:9' ? 'aspect-video' : 'aspect-[9/16]';
+  const aspectClass =
+    aspect === '16:9'
+      ? 'aspect-video'
+      : aspect === '1:1'
+      ? 'aspect-square'
+      : 'aspect-[9/16]';
 
   if (vimeoId) {
     return (
