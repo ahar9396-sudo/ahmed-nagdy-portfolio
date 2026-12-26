@@ -30,52 +30,44 @@ export function ServicesSection() {
     const preview = SERVICE_PREVIEWS[idx % SERVICE_PREVIEWS.length];
     return (
       <Reveal key={service.num} delay={idx * 0.05} className="h-full">
-        <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-sm border border-white/[0.09] bg-[#101827]/50 p-6 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-accent-secondary/45 hover:bg-[#101827]/85 hover:shadow-[0_22px_55px_-28px_rgba(37,99,235,0.42)] sm:p-8">
+        <article className="liquid-glass-card group relative flex h-full flex-col justify-between overflow-hidden rounded-xl p-6 hover:-translate-y-1 sm:p-8">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-accent-primary via-accent-secondary to-transparent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 rtl:origin-right rtl:bg-gradient-to-l"
           />
 
           <div>
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-white/12 bg-[#080B12]/80 text-accent-secondary transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:rotate-3 group-hover:scale-105 group-hover:border-accent-secondary/60 group-hover:bg-accent-primary/20 group-hover:text-white">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <span
-                  dir="ltr"
-                  className="font-mono text-xs tracking-[0.2em] text-ink-muted transition-colors duration-300 group-hover:text-accent-secondary"
-                >
-                  {service.num}
-                </span>
-              </div>
+            <div className="flex items-center justify-between gap-3">
+              <span className="liquid-glass-pill flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-accent-secondary transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:rotate-3 group-hover:scale-105 group-hover:bg-accent-primary group-hover:text-white">
+                <Icon className="h-5 w-5" />
+              </span>
 
               <span
                 dir="ltr"
-                className="rounded-sm border border-white/10 bg-[#080B12]/70 px-2 py-1 font-mono text-[9px] tracking-[0.12em] text-ink-secondary transition-colors duration-300 group-hover:border-accent-secondary/40 group-hover:text-accent-secondary"
+                className="rounded-full border border-edge/10 bg-bg-secondary/75 px-2.5 py-1 font-mono text-[9px] tracking-[0.1em] text-ink-secondary transition-colors duration-300 group-hover:border-accent-secondary/40 group-hover:text-accent-secondary"
               >
                 {service.tag}
               </span>
             </div>
 
-            <h3 className="mt-6 text-xl font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-accent-secondary">
+            <h3 className="mt-6 text-xl font-bold text-ink-primary transition-colors duration-300 group-hover:text-accent-secondary">
               {service.title}
             </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary transition-colors duration-300 group-hover:text-white/80">
+            <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary transition-colors duration-300 group-hover:text-ink-primary/85">
               {service.description}
             </p>
           </div>
 
-          <div className="mt-6 space-y-5 border-t border-white/[0.08] pt-5">
+          <div className="mt-6 space-y-5 border-t border-edge/10 pt-5">
             <div>
-              <p className="mb-3 font-mono text-[10px] tracking-[0.2em] text-ink-muted">
+              <p className="mb-3 font-mono text-[10px] tracking-[0.14em] text-ink-muted">
                 {t.servicesSection.deliverablesLabel}
               </p>
               <ul className="grid gap-2 sm:grid-cols-2">
                 {service.deliverables.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 text-xs leading-snug text-white/85 transition-colors duration-300 group-hover:text-white sm:text-[13px]"
+                    className="flex items-start gap-2 text-xs leading-snug text-ink-primary/85 transition-colors duration-300 group-hover:text-ink-primary sm:text-[13px]"
                   >
                     <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-accent-secondary/35 bg-accent-primary/10 text-accent-secondary">
                       <Check className="h-2.5 w-2.5" />
@@ -89,18 +81,18 @@ export function ServicesSection() {
             {/* Subtle real-work thumbnail link */}
             <Link
               href={preview.href}
-              className="group/prev flex items-center justify-between gap-3 rounded-sm border border-white/[0.08] bg-[#080B12]/60 p-2 transition-colors duration-300 hover:border-accent-secondary/45"
+              className="group/prev flex items-center justify-between gap-3 rounded-lg border border-edge/10 bg-bg-primary/65 p-2 transition-colors duration-300 hover:border-accent-secondary/45"
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="h-10 w-16 shrink-0 overflow-hidden rounded-sm bg-[#080B12]">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="h-10 w-16 shrink-0 overflow-hidden rounded-md bg-[#080B12]">
                   <img
                     src={getPosterSrc(preview.poster)}
                     alt={service.title}
                     loading="lazy"
-                    className="h-full w-full object-cover object-top opacity-80 transition-all duration-500 group-hover/prev:scale-105 group-hover/prev:opacity-100"
+                    className="h-full w-full object-cover object-top opacity-85 transition-all duration-500 group-hover/prev:scale-105 group-hover/prev:opacity-100"
                   />
                 </div>
-                <span className="truncate font-mono text-[10px] tracking-[0.12em] text-ink-secondary transition-colors group-hover/prev:text-white">
+                <span className="truncate font-mono text-[10px] tracking-[0.1em] text-ink-secondary transition-colors group-hover/prev:text-ink-primary">
                   {t.projectsSection.viewCaseStudy}
                 </span>
               </div>
@@ -119,22 +111,20 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative scroll-mt-24 border-t border-white/[0.07] bg-[#080B12] py-24 lg:py-32"
+      className="relative scroll-mt-24 border-t border-edge/10 bg-bg-primary py-24 transition-colors duration-300 lg:py-32"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 end-[-8%] h-[360px] w-[420px] rounded-full bg-accent-primary/10 blur-[120px]"
+        style={{ opacity: 'var(--ambient-glow-soft)' }}
+        className="pointer-events-none absolute -top-20 end-[-8%] h-[360px] w-[420px] rounded-full bg-accent-primary blur-[120px]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-        <Reveal className="mb-14 max-w-2xl">
-          <p className="font-mono text-[11px] tracking-[0.22em] text-accent-secondary">
-            {t.servicesSection.eyebrow}
-          </p>
-          <h2 className="font-display mt-3 text-[clamp(2rem,4.5vw,3.6rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+        <Reveal className="mx-auto mb-14 max-w-2xl text-center">
+          <h2 className="font-display text-balance text-[clamp(2rem,4.4vw,3.5rem)] font-bold text-ink-primary">
             {t.servicesSection.heading}
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+          <p className="mx-auto mt-4 max-w-xl text-balance text-sm leading-relaxed text-ink-secondary sm:text-base">
             {t.servicesSection.subtitle}
           </p>
         </Reveal>

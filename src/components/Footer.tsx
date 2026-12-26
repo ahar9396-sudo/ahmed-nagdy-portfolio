@@ -9,7 +9,7 @@ import {
   LinkedInIcon,
   TikTokIcon,
   FacebookIcon,
-  WhatsAppIcon,
+  VimeoIcon,
 } from './SocialIcons';
 
 const SOCIAL_LINKS = [
@@ -34,15 +34,14 @@ const SOCIAL_LINKS = [
     Icon: FacebookIcon,
   },
   {
-    key: 'whatsapp' as const,
-    url: 'https://wa.me/201032521980',
-    Icon: WhatsAppIcon,
+    key: 'vimeo' as const,
+    url: 'https://vimeo.com/user218149201',
+    Icon: VimeoIcon,
   },
 ];
 
 export function Footer() {
   const { t, isArabic } = useLanguage();
-  const year = new Date().getFullYear();
 
   const links = [
     { href: '/', label: t.nav.home },
@@ -56,12 +55,16 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#080B12]">
-      <div className="pointer-events-none absolute -top-24 start-1/2 h-48 w-[640px] -translate-x-1/2 rounded-full bg-accent-primary/10 blur-[100px]" />
+    <footer className="relative overflow-hidden border-t border-edge/10 bg-bg-primary transition-colors duration-300">
+      <div
+        aria-hidden="true"
+        style={{ opacity: 'var(--ambient-glow-soft)' }}
+        className="pointer-events-none absolute -top-24 start-1/2 h-48 w-[640px] -translate-x-1/2 rounded-full bg-accent-primary blur-[100px]"
+      />
 
       <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-20 sm:px-8 lg:px-12">
-        <div className="grid gap-12 border-b border-white/[0.08] pb-14 lg:grid-cols-12">
-          {/* 1–3. Personal Identity, Title & Services Summary */}
+        <div className="grid gap-12 border-b border-edge/10 pb-14 lg:grid-cols-12">
+          {/* Personal Identity, Title & Services Summary */}
           <div className="lg:col-span-5">
             <div className="flex items-center gap-4">
               <img
@@ -69,10 +72,10 @@ export function Footer() {
                 alt="AN"
                 width={40}
                 height={48}
-                className="h-12 w-auto"
+                className="an-logo-mark h-12 w-auto"
               />
               <div>
-                <p className="text-lg font-bold tracking-[0.14em] text-white">
+                <p className="text-lg font-bold tracking-[0.12em] text-ink-primary">
                   {t.brand.name}
                 </p>
                 <p className="mt-0.5 text-xs text-accent-secondary">
@@ -85,9 +88,9 @@ export function Footer() {
             </p>
           </div>
 
-          {/* 4. Website Navigation */}
+          {/* Website Navigation */}
           <div className="lg:col-span-3">
-            <p className="mb-4 font-mono text-[10px] tracking-[0.2em] text-ink-secondary uppercase">
+            <p className="mb-4 font-mono text-[10px] tracking-[0.16em] text-ink-secondary uppercase">
               {t.footer.navigation}
             </p>
             <ul className="space-y-3">
@@ -95,7 +98,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-1.5 text-sm text-white/80 transition-colors hover:text-accent-secondary"
+                    className="group inline-flex items-center gap-1.5 text-sm text-ink-primary/80 transition-colors hover:text-accent-secondary"
                   >
                     <span>{link.label}</span>
                     <ArrowUpRight
@@ -109,9 +112,9 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* 5. Direct Contact (Phone, WhatsApp, Domain) */}
+          {/* Direct Contact (Phone & Domain — no duplicate WhatsApp in footer) */}
           <div className="lg:col-span-4">
-            <p className="mb-4 font-mono text-[10px] tracking-[0.2em] text-ink-secondary uppercase">
+            <p className="mb-4 font-mono text-[10px] tracking-[0.16em] text-ink-secondary uppercase">
               {t.footer.connect}
             </p>
             <div className="space-y-4 text-sm">
@@ -120,22 +123,10 @@ export function Footer() {
                 <a
                   href="tel:+201032521980"
                   dir="ltr"
-                  className="mt-1 inline-flex items-center gap-2 font-mono text-sm font-medium text-white transition-colors hover:text-accent-secondary"
+                  className="mt-1 inline-flex items-center gap-2 font-mono text-sm font-medium text-ink-primary transition-colors hover:text-accent-secondary"
                 >
                   <Phone className="h-3.5 w-3.5 text-accent-secondary" />
                   <span>+20 103 252 1980</span>
-                </a>
-              </div>
-
-              <div>
-                <a
-                  href="https://wa.me/201032521980"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-xs font-medium text-white/90 transition-all duration-300 hover:border-accent-secondary/60 hover:bg-accent-primary/15 hover:text-white"
-                >
-                  <WhatsAppIcon className="h-4 w-4 text-accent-secondary transition-transform duration-300 group-hover:scale-110" />
-                  <span>{t.footer.whatsappCta}</span>
                 </a>
               </div>
 
@@ -144,7 +135,7 @@ export function Footer() {
                 <a
                   href={SITE_CONFIG.url}
                   dir="ltr"
-                  className="mt-0.5 inline-block font-mono text-xs text-white/85 transition-colors hover:text-accent-secondary"
+                  className="mt-0.5 inline-block font-mono text-xs text-ink-primary/85 transition-colors hover:text-accent-secondary"
                 >
                   {SITE_CONFIG.domain}
                 </a>
@@ -155,7 +146,7 @@ export function Footer() {
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
                     dir="ltr"
-                    className="inline-block text-xs text-white/85 transition-colors hover:text-accent-secondary"
+                    className="inline-block text-xs text-ink-primary/85 transition-colors hover:text-accent-secondary"
                   >
                     {SITE_CONFIG.email}
                   </a>
@@ -165,9 +156,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* 6. Balanced Circular Social Media Icon Row (Ezzeldin Hassan reference-inspired) */}
-        <div className="flex flex-col items-center justify-center gap-4 border-b border-white/[0.08] py-8">
-          <p className="font-mono text-[10px] tracking-[0.22em] text-ink-secondary uppercase">
+        {/* Clean Social Media Icon Row (Instagram, LinkedIn, TikTok, Facebook, Vimeo) */}
+        <div className="flex flex-col items-center justify-center gap-4 border-b border-edge/10 py-8">
+          <p className="font-mono text-[10px] tracking-[0.18em] text-ink-secondary uppercase">
             {t.footer.followMe}
           </p>
           <ul className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
@@ -181,7 +172,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={label}
                     title={label}
-                    className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.02] text-white/85 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-secondary hover:bg-accent-primary/20 hover:text-white hover:shadow-[0_0_24px_-6px_rgba(96,165,250,0.55)]"
+                    className="liquid-glass-pill group flex h-11 w-11 items-center justify-center rounded-full text-ink-primary/85 hover:-translate-y-0.5 hover:text-accent-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-secondary"
                   >
                     <Icon className="h-[18px] w-[18px] transition-transform duration-300 group-hover:scale-110" />
                   </a>
@@ -191,11 +182,10 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* 7. Copyright */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 text-xs text-ink-muted sm:flex-row sm:items-center">
-          <p>© {year} {t.brand.name}. {t.footer.rights}</p>
-          <p className="font-mono text-[10px] tracking-[0.18em] text-ink-secondary">
-            {t.footer.builtNote}
+        {/* Centered Copyright (sole final element) */}
+        <div className="mt-8 flex items-center justify-center text-center">
+          <p dir="ltr" className="text-xs tracking-[0.04em] text-ink-muted">
+            © 2026 AHMED NAGDY. All rights reserved.
           </p>
         </div>
       </div>

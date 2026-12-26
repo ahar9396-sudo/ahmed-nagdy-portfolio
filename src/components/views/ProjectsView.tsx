@@ -12,27 +12,30 @@ export function ProjectsView() {
   const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
 
+  // Temporarily hide the current Showreel entry from visible listings while keeping source data & media files intact
+  const visibleProjects = useMemo(
+    () => PROJECTS.filter((p) => p.slug !== 'showreel-2026'),
+    []
+  );
+
   const filtered = useMemo(() => {
-    return PROJECTS.filter((p) => projectMatchesCategory(p, activeCategory));
-  }, [activeCategory]);
+    return visibleProjects.filter((p) => projectMatchesCategory(p, activeCategory));
+  }, [activeCategory, visibleProjects]);
 
   return (
-    <div className="bg-[#080B12] pt-28 lg:pt-36">
+    <div className="bg-bg-primary pt-28 transition-colors duration-300 lg:pt-36">
       <section className="mx-auto max-w-[1400px] px-5 pb-20 sm:px-8 lg:px-12">
-        <Reveal>
-          <p className="font-mono text-[11px] tracking-[0.22em] text-accent-secondary">
-            {t.projectsPage.eyebrow}
-          </p>
-          <h1 className="font-display mt-4 text-[clamp(2.3rem,5.2vw,4.7rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <h1 className="font-display text-balance text-[clamp(2.2rem,5vw,4.35rem)] font-bold text-ink-primary">
             {t.projectsPage.title}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary">
+          <p className="mx-auto mt-5 max-w-2xl text-balance text-base leading-relaxed text-ink-secondary">
             {t.projectsPage.subtitle}
           </p>
         </Reveal>
 
         {/* Multi-category ARIA Filter Bar */}
-        <div className="mt-12 flex flex-col justify-between gap-4 border-y border-white/[0.08] py-5 lg:flex-row lg:items-center">
+        <div className="mt-12 flex flex-col justify-between gap-4 border-y border-edge/10 py-5 lg:flex-row lg:items-center">
           <div
             className="flex gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap"
             role="tablist"
@@ -41,7 +44,7 @@ export function ProjectsView() {
             {PROJECT_CATEGORIES.map((cat) => {
               const active = activeCategory === cat;
               const label = t.projectsSection.filters[cat];
-              const count = PROJECTS.filter((p) => projectMatchesCategory(p, cat)).length;
+              const count = visibleProjects.filter((p) => projectMatchesCategory(p, cat)).length;
               if (count === 0) return null;
 
               return (
@@ -51,17 +54,17 @@ export function ProjectsView() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveCategory(cat)}
-                  className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-all duration-300 ${
+                  className={`btn-soft inline-flex shrink-0 items-center gap-2 border px-3.5 py-2 text-xs font-medium transition-all duration-300 ${
                     active
-                      ? 'border-accent-primary bg-accent-primary text-white shadow-[0_8px_22px_-10px_rgba(37,99,235,0.8)]'
-                      : 'border-white/10 bg-white/[0.02] text-ink-secondary hover:border-accent-secondary/45 hover:text-white'
+                      ? 'liquid-glass-primary border-accent-primary text-white'
+                      : 'liquid-glass-pill text-ink-secondary hover:text-ink-primary'
                   }`}
                 >
                   <span>{label}</span>
                   <span
                     dir="ltr"
                     className={`font-mono text-[10px] ${
-                      active ? 'text-white/80' : 'text-ink-muted'
+                      active ? 'text-white/85' : 'text-ink-muted'
                     }`}
                   >
                     {count}
@@ -71,8 +74,8 @@ export function ProjectsView() {
             })}
           </div>
 
-          <p className="shrink-0 font-mono text-[11px] tracking-[0.14em] text-ink-secondary">
-            {t.projectsPage.showing} {filtered.length} {t.projectsPage.of} {PROJECTS.length}{' '}
+          <p className="shrink-0 font-mono text-[11px] tracking-[0.1em] text-ink-secondary">
+            {t.projectsPage.showing} {filtered.length} {t.projectsPage.of} {visibleProjects.length}{' '}
             {t.projectsPage.projectsWord}
           </p>
         </div>
@@ -87,7 +90,7 @@ export function ProjectsView() {
             ))}
           </div>
         ) : (
-          <div className="mt-16 rounded-sm border border-white/10 bg-[#101827]/40 p-12 text-center text-sm text-ink-secondary">
+          <div className="editorial-card mt-16 rounded-xl p-12 text-center text-sm text-ink-secondary">
             {t.projectsPage.empty}
           </div>
         )}

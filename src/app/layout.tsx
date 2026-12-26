@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { Archivo, IBM_Plex_Sans_Arabic, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageProvider';
+import { ThemeProvider, type Theme } from '@/components/ThemeProvider';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { CustomCursor } from '@/components/CustomCursor';
 import { Preloader } from '@/components/Preloader';
@@ -19,11 +20,11 @@ const archivo = Archivo({
   display: 'swap',
 });
 
-// Exact verified open-source Arabic font from abdulrazaq.framer.ai (SIL OFL)
+// Verified open-source Arabic font from abdulrazaq.framer.ai (SIL OFL)
 // (Ping AR + LT on that site is proprietary/commercial and cannot be embedded without a license)
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-ibm-plex-arabic',
   display: 'swap',
 });
@@ -37,7 +38,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: '#080B12',
-  colorScheme: 'dark',
+  colorScheme: 'dark light',
   width: 'device-width',
   initialScale: 1,
 };
@@ -121,6 +122,11 @@ export default async function RootLayout({
   const langCookie = cookieStore.get('an_lang')?.value;
   const initialLocale: Locale = langCookie === 'ar' ? 'ar' : 'en';
   const dir = initialLocale === 'ar' ? 'rtl' : 'ltr';
+  const themeCookie = cookieStore.get('an_theme')?.value;
+  const initialTheme: Theme = themeCookie === 'light' ? 'light' : 'dark';
+
+  // Blocking inline init script guarantees zero theme flash before first paint
+  const themeInitScript = `try{var t=localStorage.getItem('an_theme');var c=document.cookie.match(/(?:^|;\\s*)an_theme=(light|dark)/);var theme=(t==='light'||t==='dark')?t:(c?c[1]:'${initialTheme}');document.documentElement.setAttribute('data-theme',theme);document.documentElement.classList.remove('dark','light');document.documentElement.classList.add(theme);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',theme==='light'?'#F5F7FB':'#080B12');}}catch(e){}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -152,23 +158,29 @@ export default async function RootLayout({
     <html
       lang={initialLocale}
       dir={dir}
-      className={`${archivo.variable} ${ibmPlexArabic.variable} ${jetbrainsMono.variable}`}
+      data-theme={initialTheme}
+      className={`${initialTheme} ${archivo.variable} ${ibmPlexArabic.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-[#080B12] text-white antialiased selection:bg-accent-primary/40">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="bg-bg-primary text-ink-primary antialiased selection:bg-accent-primary/35 selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <LanguageProvider initialLocale={initialLocale}>
-          <SmoothScroll />
-          <Preloader />
-          <CustomCursor />
-          <div className="film-grain" aria-hidden="true" />
-          <Navbar />
-          <main className="min-h-screen">{children}</main>
-          <Footer />
-        </LanguageProvider>
+        <ThemeProvider initialTheme={initialTheme}>
+          <LanguageProvider initialLocale={initialLocale}>
+            <SmoothScroll />
+            <Preloader />
+            <CustomCursor />
+            <div className="film-grain" aria-hidden="true" />
+            <Navbar />
+            <main className="min-h-screen">{children}</main>
+            <Footer />
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

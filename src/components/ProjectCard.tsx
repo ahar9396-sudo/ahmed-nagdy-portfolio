@@ -127,7 +127,7 @@ export function ProjectCard({
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
       onBlur={handleLeave}
-      className="group relative flex h-full flex-col overflow-hidden rounded-sm border border-white/[0.08] bg-[#101827]/45 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-accent-secondary/45 hover:bg-[#101827]/85 hover:shadow-[0_20px_50px_-24px_rgba(37,99,235,0.35)]"
+      className="liquid-glass-card group relative flex h-full flex-col overflow-hidden rounded-xl hover:-translate-y-1"
     >
       {/* Media frame */}
       <div
@@ -174,12 +174,9 @@ export function ProjectCard({
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-accent-primary to-accent-secondary transition-transform duration-500 ease-out group-hover:scale-x-100 rtl:origin-right"
         />
 
-        {/* Top HUD tags */}
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
-          <span className="border border-white/12 bg-[#080B12]/75 px-2 py-1 font-mono text-[10px] tracking-[0.2em] text-white/90 backdrop-blur-sm transition-colors group-hover:border-accent-secondary/45 group-hover:text-accent-secondary">
-            {project.index}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-sm border border-white/12 bg-[#080B12]/75 px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] text-accent-secondary backdrop-blur-sm">
+        {/* Top HUD tags (always dark frosted pill over media for crisp contrast in both themes) */}
+        <div className="absolute inset-x-0 top-0 flex items-center justify-end p-4">
+          <span className="media-hud-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-[#60A5FA]">
             <Film className="h-3 w-3 shrink-0" />
             <span>
               {project.totalAssetsCount} {assetWord}
@@ -189,10 +186,10 @@ export function ProjectCard({
 
         {/* Bottom format hint */}
         <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-4 pb-3.5">
-          <span dir="ltr" className="font-mono text-[10px] tracking-[0.14em] text-white/80">
+          <span dir="ltr" className="font-mono text-[10px] tracking-[0.12em] text-white/85">
             {project.aspect} · {project.year}
           </span>
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#080B12]/70 text-white backdrop-blur-sm transition-all duration-300 group-hover:scale-105 group-hover:border-accent-secondary group-hover:bg-accent-primary">
+          <span className="media-hud-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-white transition-all duration-300 group-hover:scale-105 group-hover:border-accent-secondary group-hover:bg-accent-primary">
             <ArrowUpRight
               className={`h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 ${
                 isArabic
@@ -210,7 +207,7 @@ export function ProjectCard({
           <p className="font-mono text-[10px] tracking-[0.14em] text-accent-secondary uppercase">
             {project.categoryLabel[locale]}
           </p>
-          <h3 className="mt-2 text-xl font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-accent-secondary">
+          <h3 className="mt-2 text-xl font-bold text-ink-primary transition-colors duration-300 group-hover:text-accent-secondary">
             {project.title[locale]}
           </h3>
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-secondary">
@@ -218,7 +215,7 @@ export function ProjectCard({
           </p>
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-3.5 text-xs font-medium text-white/80 transition-colors group-hover:text-white">
+        <div className="mt-5 flex items-center justify-between border-t border-edge/10 pt-3.5 text-xs font-medium text-ink-primary/80 transition-colors group-hover:text-ink-primary">
           <span>{t.projectsSection.viewCaseStudy}</span>
           <span className="font-mono text-[10px] text-ink-muted">
             {project.toolsUsed.length} {t.projectsSection.toolsLabel}

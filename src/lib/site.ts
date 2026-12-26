@@ -39,6 +39,16 @@ export function getVerifiedSocials() {
   return SITE_CONFIG.socials.filter((s) => Boolean(s.url));
 }
 
+export const WHATSAPP_NUMBER = '201032521980';
+
+export function getWhatsAppHref(locale: 'en' | 'ar'): string {
+  const message =
+    locale === 'ar'
+      ? 'مرحبًا أحمد، اطلعت على أعمالك وأرغب في مناقشة مشروع معك.'
+      : "Hi Ahmed, I checked out your portfolio and I'd love to discuss a project with you.";
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 export function getVideoSrc(slug: string): string {
   if (VIDEO_BASE_URL) {
     return `${VIDEO_BASE_URL}/videos/${slug}.mp4`;

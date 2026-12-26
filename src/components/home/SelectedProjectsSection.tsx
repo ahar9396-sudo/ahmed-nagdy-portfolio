@@ -13,35 +13,35 @@ export function SelectedProjectsSection() {
   const { t, isArabic } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
 
+  // Temporarily hide the current Showreel entry from visible listings while keeping source data & media files intact
+  const visibleProjects = useMemo(
+    () => PROJECTS.filter((p) => p.slug !== 'showreel-2026'),
+    []
+  );
+
   const filtered = useMemo(() => {
-    const matched = PROJECTS.filter((p) => projectMatchesCategory(p, activeCategory));
+    const matched = visibleProjects.filter((p) => projectMatchesCategory(p, activeCategory));
     // Show top 6 prioritized cards in All Work so Home stays punchy; show all matches when filtered
     return activeCategory === 'all' ? matched.slice(0, 6) : matched;
-  }, [activeCategory]);
+  }, [activeCategory, visibleProjects]);
 
   return (
     <section
       id="projects"
-      className="relative scroll-mt-24 border-t border-white/[0.07] bg-[#101827]/35 py-24 lg:py-32"
+      className="relative scroll-mt-24 border-t border-edge/10 bg-bg-secondary/45 py-24 transition-colors duration-300 lg:py-32"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col justify-between gap-6 pb-8 lg:flex-row lg:items-end">
-          <Reveal>
-            <p className="font-mono text-[11px] tracking-[0.22em] text-accent-secondary">
-              {t.projectsSection.eyebrow}
-            </p>
-            <h2 className="font-display mt-3 text-[clamp(2rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+        <div className="flex flex-col items-center justify-center gap-5 pb-8 text-center">
+          <Reveal className="flex flex-col items-center">
+            <h2 className="font-display max-w-3xl text-balance text-[clamp(2rem,4.4vw,3.6rem)] font-bold text-ink-primary">
               {t.projectsSection.heading}
             </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-              {t.projectsSection.subtitle}
-            </p>
           </Reveal>
 
           <Reveal delay={0.1}>
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-2 rounded-sm border border-white/15 bg-white/[0.03] px-5 py-3 text-xs font-semibold tracking-[0.06em] text-white transition-all duration-300 hover:border-accent-secondary/60 hover:bg-accent-primary/10"
+              className="liquid-glass-pill btn-soft group inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-ink-primary hover:-translate-y-0.5"
             >
               <span>{t.projectsSection.viewAll}</span>
               <ArrowUpRight
@@ -55,13 +55,13 @@ export function SelectedProjectsSection() {
 
         {/* Rahyb-inspired accessible ARIA tablist filter bar with live counts */}
         <div
-          className="flex gap-2 overflow-x-auto border-y border-white/[0.08] py-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap"
+          className="flex gap-2 overflow-x-auto border-y border-edge/10 py-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:justify-center"
           role="tablist"
           aria-label="Project categories"
         >
           {PROJECT_CATEGORIES.map((cat) => {
             const active = activeCategory === cat;
-            const count = PROJECTS.filter((p) => projectMatchesCategory(p, cat)).length;
+            const count = visibleProjects.filter((p) => projectMatchesCategory(p, cat)).length;
             if (count === 0) return null;
             return (
               <button
@@ -70,10 +70,10 @@ export function SelectedProjectsSection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveCategory(cat)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-all duration-300 ${
+                className={`btn-soft inline-flex shrink-0 items-center gap-2 border px-3.5 py-2 text-xs font-medium transition-all duration-300 ${
                   active
-                    ? 'border-accent-primary bg-accent-primary text-white shadow-[0_8px_22px_-10px_rgba(37,99,235,0.8)]'
-                    : 'border-white/10 bg-white/[0.02] text-ink-secondary hover:border-accent-secondary/45 hover:text-white'
+                    ? 'liquid-glass-primary border-accent-primary text-white'
+                    : 'liquid-glass-pill text-ink-secondary hover:text-ink-primary'
                 }`}
               >
                 <span>{t.projectsSection.filters[cat]}</span>

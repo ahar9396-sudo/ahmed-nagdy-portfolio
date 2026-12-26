@@ -22,32 +22,26 @@ export function CaseStudyView({
   const activeVideo = project.videos[activeVideoIndex] || project.videos[0];
 
   return (
-    <div className="bg-[#080B12] pt-28 lg:pt-36">
+    <div className="bg-bg-primary pt-28 transition-colors duration-300 lg:pt-36">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         {/* Back Link */}
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-ink-secondary transition-colors hover:text-accent-secondary"
+          className="liquid-glass-pill btn-soft inline-flex items-center gap-2 px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-ink-secondary hover:text-accent-secondary"
         >
           <ArrowLeft className={`h-3.5 w-3.5 ${isArabic ? 'rotate-180' : ''}`} />
           <span>{t.caseStudy.backToProjects}</span>
         </Link>
 
         {/* Project Hero */}
-        <div className="mt-8 grid gap-10 border-b border-white/[0.08] pb-16 lg:grid-cols-12 lg:items-center">
+        <div className="mt-8 grid gap-10 border-b border-edge/10 pb-16 lg:grid-cols-12 lg:items-center">
           <div className={activeVideo.aspect === '16:9' ? 'lg:col-span-5' : 'lg:col-span-7'}>
             <Reveal>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono text-xs text-accent-secondary">
-                  {project.index}
-                </span>
-                <span className="h-px w-6 bg-accent-primary" />
-                <span className="font-mono text-[11px] tracking-[0.18em] text-ink-secondary uppercase">
-                  {project.categoryLabel[locale]}
-                </span>
-              </div>
+              <span className="liquid-glass-pill inline-flex items-center rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.14em] text-accent-secondary uppercase">
+                {project.categoryLabel[locale]}
+              </span>
 
-              <h1 className="font-display mt-5 text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white">
+              <h1 className="font-display mt-5 text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold text-ink-primary">
                 {project.title[locale]}
               </h1>
 
@@ -56,36 +50,36 @@ export function CaseStudyView({
               </p>
 
               {/* Metadata Grid */}
-              <div className="mt-10 grid gap-6 border-y border-white/[0.08] py-6 sm:grid-cols-2">
+              <div className="mt-10 grid gap-6 border-y border-edge/10 py-6 sm:grid-cols-2">
                 <div>
-                  <span className="block font-mono text-[10px] tracking-[0.2em] text-ink-muted uppercase">
+                  <span className="block font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">
                     {t.caseStudy.client}
                   </span>
-                  <span className="mt-1 block text-sm font-medium text-white">
+                  <span className="mt-1 block text-sm font-medium text-ink-primary">
                     {project.client[locale]}
                   </span>
                 </div>
                 <div>
-                  <span className="block font-mono text-[10px] tracking-[0.2em] text-ink-muted uppercase">
+                  <span className="block font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">
                     {t.caseStudy.industry}
                   </span>
-                  <span className="mt-1 block text-sm font-medium text-white">
+                  <span className="mt-1 block text-sm font-medium text-ink-primary">
                     {project.industry[locale]}
                   </span>
                 </div>
                 <div>
-                  <span className="block font-mono text-[10px] tracking-[0.2em] text-ink-muted uppercase">
+                  <span className="block font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">
                     {t.caseStudy.role}
                   </span>
-                  <span className="mt-1 block text-sm font-medium text-white">
+                  <span className="mt-1 block text-sm font-medium text-ink-primary">
                     {project.role[locale]}
                   </span>
                 </div>
                 <div>
-                  <span className="block font-mono text-[10px] tracking-[0.2em] text-ink-muted uppercase">
+                  <span className="block font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">
                     {t.caseStudy.format} / {t.caseStudy.year}
                   </span>
-                  <span className="mt-1 block font-mono text-sm text-accent-secondary">
+                  <span dir="ltr" className="mt-1 block font-mono text-sm text-accent-secondary">
                     {project.aspect} · {project.year}
                   </span>
                 </div>
@@ -101,12 +95,12 @@ export function CaseStudyView({
                 : 'mx-auto w-full max-w-[340px] lg:col-span-5 lg:ms-auto'
             }`}
           >
-            <div className="hud-corners rounded-sm border border-white/12 bg-[#101827]/70 p-2.5">
+            <div className="liquid-glass-card hud-corners rounded-xl p-2.5">
               <div className="mb-2 flex items-center justify-between px-1 font-mono text-[10px] text-ink-secondary">
-                <span className="truncate pe-2 text-white/90">
+                <span className="truncate pe-2 text-ink-primary/90">
                   {activeVideo.title[locale]}
                 </span>
-                <span className="shrink-0 text-accent-secondary">
+                <span dir="ltr" className="shrink-0 text-accent-secondary">
                   {activeVideo.duration}
                 </span>
               </div>
@@ -134,10 +128,10 @@ export function CaseStudyView({
 
         {/* Multi-video Gallery Selector */}
         {project.videos.length > 1 && (
-          <section className="border-b border-white/[0.08] py-14">
+          <section className="border-b border-edge/10 py-14">
             <Reveal>
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-                <h2 className="text-2xl font-bold tracking-tight text-white">
+                <h2 className="font-display text-2xl font-bold text-ink-primary">
                   {t.caseStudy.selectedVisuals}
                 </h2>
                 <p className="text-xs text-ink-secondary">
@@ -157,10 +151,10 @@ export function CaseStudyView({
                       setActiveVideoIndex(idx);
                       window.scrollTo({ top: 140, behavior: 'smooth' });
                     }}
-                    className={`group overflow-hidden rounded-sm border text-start transition-all ${
+                    className={`group overflow-hidden rounded-xl border text-start transition-all ${
                       isActive
                         ? 'border-accent-primary bg-accent-primary/10'
-                        : 'border-white/[0.08] bg-[#101827]/45 hover:border-accent-secondary/45'
+                        : 'liquid-glass-card'
                     }`}
                   >
                     <div
@@ -189,15 +183,15 @@ export function CaseStudyView({
                           <Play className="ms-0.5 h-4 w-4 fill-current" />
                         </span>
                       </div>
-                      <span className="absolute bottom-2 end-2 rounded-sm bg-[#080B12]/80 px-1.5 py-0.5 font-mono text-[10px] text-white">
+                      <span dir="ltr" className="media-hud-pill absolute bottom-2 end-2 rounded-full px-2 py-0.5 font-mono text-[10px] text-white">
                         {vid.duration}
                       </span>
                     </div>
                     <div className="p-3.5">
-                      <span className="font-mono text-[9px] tracking-[0.14em] text-accent-secondary uppercase">
+                      <span className="font-mono text-[9px] tracking-[0.12em] text-accent-secondary uppercase">
                         {vid.tag[locale]}
                       </span>
-                      <p className="mt-1 line-clamp-2 text-xs font-semibold text-white">
+                      <p className="mt-1 line-clamp-2 text-xs font-semibold text-ink-primary">
                         {vid.title[locale]}
                       </p>
                     </div>
@@ -209,10 +203,10 @@ export function CaseStudyView({
         )}
 
         {/* Narrative Details */}
-        <section className="grid gap-12 border-b border-white/[0.08] py-16 lg:grid-cols-12">
+        <section className="grid gap-12 border-b border-edge/10 py-16 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-7">
             <Reveal>
-              <h2 className="font-mono text-[11px] tracking-[0.22em] text-accent-secondary uppercase">
+              <h2 className="font-display text-2xl font-bold text-ink-primary">
                 {t.caseStudy.overview}
               </h2>
               <p className="mt-3 text-base leading-relaxed text-ink-secondary sm:text-lg">
@@ -221,7 +215,7 @@ export function CaseStudyView({
             </Reveal>
 
             <Reveal delay={0.08}>
-              <h2 className="font-mono text-[11px] tracking-[0.22em] text-accent-secondary uppercase">
+              <h2 className="font-display text-2xl font-bold text-ink-primary">
                 {t.caseStudy.creativeDirection}
               </h2>
               <p className="mt-3 text-base leading-relaxed text-ink-secondary sm:text-lg">
@@ -230,16 +224,18 @@ export function CaseStudyView({
             </Reveal>
 
             <Reveal delay={0.14}>
-              <h2 className="font-mono text-[11px] tracking-[0.22em] text-accent-secondary uppercase">
+              <h2 className="font-display text-2xl font-bold text-ink-primary">
                 {t.caseStudy.process}
               </h2>
               <ol className="mt-4 space-y-3">
                 {project.productionProcess.map((step, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-4 rounded-sm border border-white/[0.07] bg-[#101827]/45 p-4 text-sm text-white/90"
+                    className="editorial-card flex items-start gap-4 rounded-xl p-4 text-sm text-ink-primary/90"
                   >
-                    <span className="font-mono text-xs text-accent-secondary">0{i + 1}</span>
+                    <span dir="ltr" className="font-mono text-xs text-accent-secondary">
+                      0{i + 1}
+                    </span>
                     <span>{step[locale]}</span>
                   </li>
                 ))}
@@ -248,13 +244,13 @@ export function CaseStudyView({
           </div>
 
           <div className="space-y-8 lg:col-span-5">
-            <Reveal className="editorial-card rounded-sm p-6">
-              <h2 className="font-mono text-[11px] tracking-[0.22em] text-accent-secondary uppercase">
+            <Reveal className="editorial-card rounded-xl p-6">
+              <h2 className="font-display text-xl font-bold text-ink-primary">
                 {t.caseStudy.deliverables}
               </h2>
               <ul className="mt-4 space-y-3">
                 {project.deliverables.map((item, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-sm text-white/90">
+                  <li key={i} className="flex items-start gap-2.5 text-sm text-ink-primary/90">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-secondary" />
                     <span>{item[locale]}</span>
                   </li>
@@ -262,15 +258,16 @@ export function CaseStudyView({
               </ul>
             </Reveal>
 
-            <Reveal delay={0.08} className="editorial-card rounded-sm p-6">
-              <h2 className="font-mono text-[11px] tracking-[0.22em] text-accent-secondary uppercase">
+            <Reveal delay={0.08} className="editorial-card rounded-xl p-6">
+              <h2 className="font-display text-xl font-bold text-ink-primary">
                 {t.caseStudy.tools}
               </h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.toolsUsed.map((tool) => (
                   <span
                     key={tool}
-                    className="rounded-sm border border-white/12 bg-[#080B12] px-3 py-1.5 text-xs text-white/90"
+                    dir="ltr"
+                    className="liquid-glass-pill rounded-full px-3.5 py-1.5 text-xs text-ink-primary/90"
                   >
                     {tool}
                   </span>
@@ -284,7 +281,7 @@ export function CaseStudyView({
         {related.length > 0 && (
           <section className="py-20">
             <Reveal>
-              <h2 className="font-display text-3xl font-bold tracking-tight text-white">
+              <h2 className="font-display text-3xl font-bold text-ink-primary">
                 {t.caseStudy.relatedProjects}
               </h2>
             </Reveal>

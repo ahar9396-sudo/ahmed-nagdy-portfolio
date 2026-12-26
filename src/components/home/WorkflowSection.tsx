@@ -40,19 +40,16 @@ export function WorkflowSection() {
   return (
     <section
       id="how-i-work"
-      className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.07] bg-[#101827]/35 py-24 lg:py-32"
+      className="relative scroll-mt-24 overflow-hidden border-t border-edge/10 bg-bg-secondary/45 py-24 transition-colors duration-300 lg:py-32"
     >
-      <div className="tech-grid pointer-events-none absolute inset-0 opacity-35" />
+      <div className="tech-grid pointer-events-none absolute inset-0 opacity-40" />
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-        <Reveal className="mb-16 max-w-2xl">
-          <p className="font-mono text-[11px] tracking-[0.22em] text-accent-secondary">
-            {t.workflowSection.eyebrow}
-          </p>
-          <h2 className="font-display mt-3 text-[clamp(2rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+        <Reveal className="mx-auto mb-16 max-w-2xl text-center">
+          <h2 className="font-display text-balance text-[clamp(2rem,4.4vw,3.6rem)] font-bold text-ink-primary">
             {t.workflowSection.heading}
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+          <p className="mx-auto mt-4 max-w-xl text-balance text-sm leading-relaxed text-ink-secondary sm:text-base">
             {t.workflowSection.subtitle}
           </p>
         </Reveal>
@@ -62,7 +59,7 @@ export function WorkflowSection() {
           {/* Desktop connecting progress track */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-6 top-[22px] hidden h-px bg-white/10 lg:block"
+            className="pointer-events-none absolute inset-x-6 top-[26px] hidden h-px bg-edge/12 lg:block"
           >
             <div className="workflow-line-fill h-full w-full origin-left bg-gradient-to-r from-accent-primary via-accent-secondary to-accent-primary/40 rtl:origin-right rtl:bg-gradient-to-l" />
           </div>
@@ -72,23 +69,23 @@ export function WorkflowSection() {
               <Reveal key={step.num} delay={idx * 0.08} className="h-full">
                 <div className="group relative flex h-full flex-col justify-between pt-2">
                   <div>
-                    {/* Step node */}
-                    <div className="relative z-10 mb-7 flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-sm border border-accent-secondary/45 bg-[#080B12] font-mono text-xs font-bold text-accent-secondary transition-all duration-300 group-hover:border-accent-secondary group-hover:bg-accent-primary group-hover:text-white">
+                    {/* Step sequence node */}
+                    <div className="relative z-10 mb-7 flex items-center">
+                      <span
+                        dir="ltr"
+                        className="liquid-glass-pill flex h-10 w-10 items-center justify-center rounded-full font-mono text-xs font-bold text-accent-secondary transition-all duration-300 group-hover:bg-accent-primary group-hover:text-white"
+                      >
                         {step.num}
-                      </span>
-                      <span className="font-mono text-[10px] tracking-[0.2em] text-ink-muted">
-                        {t.workflowSection.stepLabel} {step.num}
                       </span>
                     </div>
 
                     {/* Step Card */}
-                    <div className="editorial-card relative h-[calc(100%-4.25rem)] overflow-hidden rounded-sm p-6 transition-all duration-500 hover:-translate-y-1">
+                    <div className="editorial-card relative h-[calc(100%-4.25rem)] overflow-hidden rounded-xl p-6 transition-all duration-500 hover:-translate-y-1">
                       <span
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-accent-primary to-accent-secondary transition-transform duration-500 group-hover:scale-x-100 rtl:origin-right"
                       />
-                      <h3 className="text-lg font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-accent-secondary sm:text-xl">
+                      <h3 className="text-lg font-bold text-ink-primary transition-colors duration-300 group-hover:text-accent-secondary sm:text-xl">
                         {step.title}
                       </h3>
                       <p className="mt-3 text-sm leading-relaxed text-ink-secondary">

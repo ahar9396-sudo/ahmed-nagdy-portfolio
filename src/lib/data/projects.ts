@@ -957,7 +957,7 @@ export function getFeaturedProjects(): Project[] {
 
 export function getRelatedProjects(currentSlug: string, limit = 3): Project[] {
   const current = getProjectBySlug(currentSlug);
-  const others = PROJECTS.filter((p) => p.slug !== currentSlug);
+  const others = PROJECTS.filter((p) => p.slug !== currentSlug && p.slug !== 'showreel-2026');
   if (!current) return others.slice(0, limit);
   const sameCategory = others.filter((p) => p.category === current.category);
   const rest = others.filter((p) => p.category !== current.category);

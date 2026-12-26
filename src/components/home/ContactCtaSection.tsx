@@ -1,70 +1,65 @@
 'use client';
 
-import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageProvider';
 import { MagneticButton } from '@/components/MagneticButton';
 import { Reveal } from '@/components/Reveal';
+import { WhatsAppIcon } from '@/components/SocialIcons';
+import { getWhatsAppHref } from '@/lib/site';
 
 export function ContactCtaSection() {
-  const { t, isArabic } = useLanguage();
+  const { t, locale, isArabic } = useLanguage();
+  const whatsappHref = getWhatsAppHref(locale);
 
   return (
     <section
       id="contact-cta"
-      className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.07] bg-[#101827]/50 py-28 lg:py-36"
+      className="relative scroll-mt-24 overflow-hidden border-t border-edge/10 bg-bg-secondary/45 py-28 transition-colors duration-300 sm:py-32 lg:py-40"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 tech-grid opacity-50"
+        className="tech-grid pointer-events-none absolute inset-0 opacity-45"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-primary/15 blur-[130px]"
+        style={{ opacity: 'var(--ambient-glow-soft)' }}
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-primary blur-[130px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1100px] px-5 text-center sm:px-8">
+      <div className="relative z-10 mx-auto max-w-[960px] px-5 text-center sm:px-8">
         <Reveal>
-          <p className="font-mono text-[11px] tracking-[0.24em] text-accent-secondary">
-            {t.contactSection.eyebrow}
-          </p>
           <h2
-            className={`font-display mx-auto mt-5 max-w-4xl font-bold text-white ${
+            className={`font-display mx-auto max-w-4xl text-balance font-bold text-ink-primary ${
               isArabic
-                ? 'text-[clamp(2.1rem,5vw,4.1rem)] leading-[1.2] tracking-normal'
-                : 'text-[clamp(2.2rem,5.2vw,4.6rem)] leading-[1.0] tracking-[-0.04em]'
+                ? 'text-[clamp(2.2rem,5.2vw,4.45rem)] leading-[1.28]'
+                : 'text-[clamp(2.35rem,5.4vw,4.85rem)] leading-[1.06]'
             }`}
           >
             {t.contactSection.heading}
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+
+          <p className="mx-auto mt-6 max-w-xl text-balance text-base leading-relaxed text-ink-secondary sm:text-lg">
             {t.contactSection.subtitle}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-10 flex items-center justify-center">
             <MagneticButton>
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 rounded-sm bg-accent-primary px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-blue-500 hover:shadow-[0_12px_30px_-10px_rgba(37,99,235,0.75)]"
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="liquid-glass-primary btn-soft-lg group inline-flex items-center justify-center gap-3 px-8 py-[18px] text-sm font-semibold text-white hover:-translate-y-0.5 sm:px-10 sm:text-[15px]"
               >
+                <WhatsAppIcon className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:scale-110" />
                 <span>{t.contactSection.ctaPrimary}</span>
                 <ArrowUpRight
-                  className={`h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 ${
+                  className={`h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 ${
                     isArabic
                       ? '-scale-x-100 group-hover:-translate-x-0.5'
                       : 'group-hover:translate-x-0.5'
                   }`}
                 />
-              </Link>
-            </MagneticButton>
-
-            <MagneticButton>
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 rounded-sm border border-white/15 bg-white/[0.03] px-7 py-4 text-sm font-medium text-white transition-colors duration-300 hover:border-accent-secondary/60 hover:bg-accent-primary/10"
-              >
-                <span>{t.contactSection.ctaSecondary}</span>
-              </Link>
+              </a>
             </MagneticButton>
           </div>
         </Reveal>

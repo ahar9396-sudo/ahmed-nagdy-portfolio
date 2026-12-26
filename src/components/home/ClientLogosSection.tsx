@@ -27,14 +27,11 @@ export function ClientLogosSection() {
     <section
       id="clients"
       aria-label={t.clientsSection.heading}
-      className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.07] bg-[#080B12] py-16 lg:py-20"
+      className="relative scroll-mt-24 overflow-hidden border-t border-edge/10 bg-bg-primary py-16 transition-colors duration-300 lg:py-20"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <Reveal className="mb-10 flex flex-col items-center text-center">
-          <p className="font-mono text-[10px] tracking-[0.24em] text-accent-secondary uppercase">
-            {t.clientsSection.eyebrow}
-          </p>
-          <h2 className="font-display mt-2.5 text-xl font-bold tracking-tight text-white sm:text-2xl">
+          <h2 className="font-display text-xl font-bold text-ink-primary sm:text-2xl">
             {t.clientsSection.heading}
           </h2>
         </Reveal>
@@ -54,7 +51,7 @@ export function ClientLogosSection() {
                   src={`/brand/clients/${logo.file}`}
                   alt={logo.alt}
                   loading="lazy"
-                  className={`${logo.sizeClass} w-auto max-w-[148px] object-contain opacity-70 transition-opacity duration-300 hover:opacity-100`}
+                  className={`client-logo-img ${logo.sizeClass} w-auto max-w-[148px] object-contain opacity-75 transition-opacity duration-300 hover:opacity-100`}
                 />
               </li>
             ))}
@@ -71,7 +68,7 @@ export function ClientLogosSection() {
                   src={`/brand/clients/${logo.file}`}
                   alt=""
                   loading="lazy"
-                  className={`${logo.sizeClass} w-auto max-w-[148px] object-contain opacity-70 transition-opacity duration-300 hover:opacity-100`}
+                  className={`client-logo-img ${logo.sizeClass} w-auto max-w-[148px] object-contain opacity-75 transition-opacity duration-300 hover:opacity-100`}
                 />
               </li>
             ))}

@@ -76,7 +76,7 @@ export function Preloader() {
     <div
       ref={rootRef}
       style={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#080B12]"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-bg-primary"
       aria-label="Loading"
     >
       <div className="relative flex flex-col items-center gap-6 px-6">
@@ -88,7 +88,7 @@ export function Preloader() {
             alt="Ahmed Nagdy Monogram"
             width={64}
             height={76}
-            className="relative h-16 w-auto opacity-0"
+            className="an-logo-mark relative h-16 w-auto opacity-0"
           />
         </div>
         <div className="w-48">
@@ -98,7 +98,7 @@ export function Preloader() {
               00%
             </span>
           </div>
-          <div className="h-[1px] w-full overflow-hidden bg-white/10">
+          <div className="h-[1px] w-full overflow-hidden bg-edge/12">
             <div
               ref={barRef}
               className="h-full w-full origin-left bg-gradient-to-r from-accent-primary to-accent-secondary"

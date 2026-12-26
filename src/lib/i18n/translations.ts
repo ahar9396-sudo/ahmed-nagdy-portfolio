@@ -19,6 +19,8 @@ export const TRANSLATIONS = {
       contact: 'Contact',
       startProject: 'Start a Project',
       switchLang: 'العربية',
+      themeToLight: 'Switch to light mode',
+      themeToDark: 'Switch to dark mode',
       menuOpen: 'Open menu',
       menuClose: 'Close menu',
     },
@@ -31,8 +33,6 @@ export const TRANSLATIONS = {
       headlineLine1: 'Every story has its own rhythm.',
       headlineLine2: 'I make sure it gets seen,',
       headlineLine3: 'felt, and remembered.',
-      subtitle:
-        'From fast-paced reels and commercial ads to long-form videos, podcasts, cinematic films, and documentaries — I craft visual experiences shaped by pacing, motion, sound, and color.',
       ctaPrimary: 'Explore Work',
       ctaSecondary: 'Start a Project',
       stats: {
@@ -41,20 +41,15 @@ export const TRANSLATIONS = {
         videosValue: '1,000+',
         videosLabel: 'Videos Edited',
       },
-      showreelLabel: 'SHOWREEL 2026',
-      showreelTitle: 'Selected Works Reel',
-      watchReel: 'Watch Showreel',
       scrollHint: 'Scroll to explore',
       hudStatus: 'AVAILABLE FOR PROJECTS',
       hudFormat: 'SHORT · LONG-FORM · PODCAST · FILM',
       hudDisciplines: 'EDITING / MOTION / COLOR / SOUND',
     },
     clientsSection: {
-      eyebrow: 'SELECTED BRANDS',
       heading: "BRANDS I'VE WORKED WITH",
     },
     aboutSection: {
-      eyebrow: '01 / ABOUT',
       heading: 'Different formats demand different storytelling.',
       body:
         'I am Ahmed Nagdy, a Video Editor and Motion Graphics Designer working across short-form social reels, long-form YouTube videos, podcasts, cinematic films, documentaries, commercials, and educational content. Every format carries its own pace — sharp hooks for social feeds, narrative continuity for long-form, natural dialogue flow for podcasts, atmosphere for documentary storytelling, and visual polish through motion graphics, sound design, and color grading.',
@@ -66,10 +61,7 @@ export const TRANSLATIONS = {
       ],
     },
     projectsSection: {
-      eyebrow: '02 / SELECTED WORK',
       heading: 'Real Editing. Real Variety.',
-      subtitle:
-        'Curated with real post-production, corporate films, commercials, medical content, color grading, and UI motion graphics leading the showcase.',
       viewAll: 'View Full Archive',
       viewCaseStudy: 'Open Case Study',
       reelsLabel: 'assets',
@@ -89,14 +81,12 @@ export const TRANSLATIONS = {
       },
     },
     colorGradingSection: {
-      eyebrow: 'COLOR GRADING SHOWCASE',
       heading: 'COLOR GRADING & VISUAL FINISHING',
       subtitle:
         'Color is more than a finishing touch. It shapes the mood, guides attention, and gives every frame its own visual identity.',
       note: 'Genuine Before / After breakdowns & DaVinci Resolve scopes — zero simulated sliders.',
     },
     servicesSection: {
-      eyebrow: '03 / SERVICES',
       heading: 'Full-Range Video Production & Post.',
       subtitle:
         'Every video format requires its own editing approach — from punchy social reels to long-form narratives, podcasts, commercials, and cinematic finishing.',
@@ -175,7 +165,6 @@ export const TRANSLATIONS = {
       ],
     },
     workflowSection: {
-      eyebrow: '04 / HOW I WORK',
       heading: 'HOW I WORK',
       subtitle:
         'A clear, adaptable process shaped around whether you are producing a 15-second reel, a full podcast episode, or a brand film.',
@@ -208,7 +197,6 @@ export const TRANSLATIONS = {
       ],
     },
     experienceSection: {
-      eyebrow: '05 / EXPERIENCE',
       heading: 'Professional Timeline',
       subtitle: 'Confirmed roles and ongoing agency collaborations.',
       present: 'Present',
@@ -232,7 +220,6 @@ export const TRANSLATIONS = {
       ],
     },
     toolkitSection: {
-      eyebrow: '06 / CREATIVE TOOLKIT',
       heading: 'Software & Craft',
       subtitle: 'Industry-standard tools powering daily editing, motion, and finishing workflows.',
       tools: [
@@ -274,7 +261,6 @@ export const TRANSLATIONS = {
       ],
     },
     faqSection: {
-      eyebrow: '07 / FAQ',
       heading: 'FREQUENTLY ASKED QUESTIONS',
       subtitle: 'Straight answers covering short-form, long-form, podcasts, motion, and starting a project.',
       items: [
@@ -308,7 +294,7 @@ export const TRANSLATIONS = {
         },
         {
           q: 'How can I start a project with you?',
-          a: 'Send a message through the contact form with a brief overview of your idea, video format, and target platform. From there we align on scope and next steps.',
+          a: 'Reach out directly on WhatsApp with a brief overview of your idea, video format, and target platform. From there we align on scope and next steps.',
         },
         {
           q: 'What information do you need before starting?',
@@ -317,12 +303,9 @@ export const TRANSLATIONS = {
       ],
     },
     contactSection: {
-      eyebrow: '08 / LET’S COLLABORATE',
-      heading: 'LET’S CREATE SOMETHING THAT MOVES.',
-      subtitle:
-        "Have a project in mind? Whether it's a short-form campaign, a long-form video, a podcast, or a cinematic story, let's turn your idea into a visual experience that connects, engages, and makes an impact.",
-      ctaPrimary: 'Start a Project',
-      ctaSecondary: 'View Selected Work',
+      heading: "Let's Talk About Your Project",
+      subtitle: "Have an idea or a project in mind? Let's connect and discuss it.",
+      ctaPrimary: "Let's Talk on WhatsApp",
     },
     footer: {
       statement:
@@ -330,32 +313,26 @@ export const TRANSLATIONS = {
       navigation: 'Navigation',
       connect: 'Connect',
       phoneLabel: 'Phone',
-      whatsappCta: 'Chat on WhatsApp',
       followMe: 'Follow Me',
       socialLabels: {
         instagram: 'Instagram',
         linkedin: 'LinkedIn',
         tiktok: 'TikTok',
         facebook: 'Facebook',
-        whatsapp: 'WhatsApp',
+        vimeo: 'Vimeo',
       },
       domainLabel: 'Domain',
-      rights: 'All rights reserved.',
-      builtNote: 'Bilingual Portfolio · EN / AR',
       socialPending: '',
     },
     aboutPage: {
-      eyebrow: 'ABOUT AHMED NAGDY',
       title: 'Every format has its own rhythm and visual language.',
       lead:
         'I am Ahmed Nagdy, a Video Editor and Motion Graphics Designer working across short-form social reels, long-form videos, podcasts, cinematic films, documentaries, commercials, and educational content.',
-      philosophyEyebrow: 'EDITING PHILOSOPHY',
       philosophyTitle: 'Pacing, story, motion, sound, and color — each tuned to the purpose.',
       philosophyParagraphs: [
         'Short-form content needs strong hooks, fast pacing, and immediate clarity. Long-form and YouTube editing call for narrative structure, continuity, and retention. Podcasts thrive on natural conversation flow, clean dialogue, and thoughtful camera switching.',
         'Cinematic, documentary, and commercial films demand atmosphere, visual continuity, and intentional color grading. Whatever the format, I focus on the details that help each project carry its own identity and connect with its audience.',
       ],
-      approachEyebrow: 'WORKING APPROACH',
       approachTitle: 'Built for brands, creators & production teams.',
       approachItems: [
         {
@@ -385,7 +362,6 @@ export const TRANSLATIONS = {
       ],
     },
     projectsPage: {
-      eyebrow: 'PROJECT ARCHIVE',
       title: 'Selected Works & Campaigns',
       subtitle:
         'A curated archive spanning real event and corporate films, automotive commercials, medical series, color grading breakdowns, motion graphics, and social campaigns.',
@@ -418,48 +394,17 @@ export const TRANSLATIONS = {
       fullscreen: 'Fullscreen',
     },
     contactPage: {
-      eyebrow: 'CONTACT',
-      title: 'Start a Project',
+      title: "Let's Talk About Your Project",
       subtitle:
-        'Tell me about your campaign, long-form video, podcast, event film, or motion graphics project. I will respond with next steps and availability.',
-      form: {
-        name: 'Full Name',
-        namePlaceholder: 'Your name',
-        email: 'Email Address',
-        emailPlaceholder: 'you@company.com',
-        company: 'Company / Brand (Optional)',
-        companyPlaceholder: 'Company or brand name',
-        projectType: 'Project Type',
-        projectTypes: [
-          'Video Editing & Post-Production',
-          'Podcast & Long-Form Editing',
-          'Cinematic / Documentary / Commercial',
-          'Social Media Reels Package',
-          'Motion Graphics & Animation',
-          'Color Grading & Finishing',
-          'Other',
-        ],
-        message: 'Project Details',
-        messagePlaceholder: 'Share scope, video format, target platform, and any references...',
-        submit: 'Continue to WhatsApp',
-        whatsappHint: 'Opens WhatsApp with your message ready to review and send.',
-        whatsappReadyTitle: 'Message Ready in WhatsApp',
-        whatsappReadyBody:
-          'Your project details are prepared and opened in WhatsApp. Please review the message and tap Send inside WhatsApp — it has not been sent automatically.',
-        whatsappOpenAgain: 'Open WhatsApp again',
-        errorTitle: 'Please Check Your Details',
-        validationName: 'Please enter your name (at least 2 characters).',
-        validationEmail: 'Please enter a valid email address.',
-        validationMessage: 'Please share a brief message (at least 10 characters).',
-      },
-      infoTitle: 'Project Inquiries',
+        "Have an idea or a project in mind? Reach out directly on WhatsApp and let's discuss your video, timeline, and goals.",
+      ctaPrimary: "Let's Talk on WhatsApp",
+      infoTitle: 'Other Ways to Reach Me',
       infoItems: [
         { label: 'Domain', value: 'ahmednagdy.online' },
         { label: 'Availability', value: 'Open for freelance & agency collaborations' },
         { label: 'Languages', value: 'English & Arabic' },
       ],
       socialTitle: 'Social Channels',
-      socialNote: '',
     },
     notFound: {
       code: '404',
@@ -488,6 +433,8 @@ export const TRANSLATIONS = {
       contact: 'تواصل',
       startProject: 'ابدأ مشروعك',
       switchLang: 'English',
+      themeToLight: 'التبديل للوضع الفاتح',
+      themeToDark: 'التبديل للوضع الداكن',
       menuOpen: 'فتح القائمة',
       menuClose: 'إغلاق القائمة',
     },
@@ -500,8 +447,6 @@ export const TRANSLATIONS = {
       headlineLine1: 'أهلًا، أنا أحمد نجدي 👋🏻',
       headlineLine2: 'أحوّل اللقطات إلى حكايات،',
       headlineLine3: 'والأفكار إلى مشاهد.',
-      subtitle:
-        'بالنسبة لي المونتاج مش مجرد ترتيب لقطات، والـ Motion Graphics مش مجرد حركة. بشتغل من الـ Reels والإعلانات، للفيديوهات الطويلة والـ Podcast والأفلام السينمائية والوثائقية — عشان كل مشروع يطلع بهويته الخاصة.',
       ctaPrimary: 'شوف أعمالي',
       ctaSecondary: 'خلينا نبدأ مشروعك',
       stats: {
@@ -510,20 +455,15 @@ export const TRANSLATIONS = {
         videosValue: 'أكثر من 1,000',
         videosLabel: 'فيديو تم مونتاجه',
       },
-      showreelLabel: 'SHOWREEL 2026',
-      showreelTitle: 'مختارات من شغلي',
-      watchReel: 'شاهد الـ Showreel',
       scrollHint: 'انزل عشان تشوف أعمالي',
       hudStatus: 'متاح لمشاريع جديدة',
       hudFormat: 'SHORT · LONG-FORM · PODCAST · FILM',
       hudDisciplines: 'EDITING / MOTION / COLOR / SOUND',
     },
     clientsSection: {
-      eyebrow: 'شغلي مع براندات حقيقية',
       heading: 'علامات اشتغلت معها',
     },
     aboutSection: {
-      eyebrow: '01 / عنّي',
       heading: 'كل نوع فيديو له إيقاعه وطريقته في الحكي.',
       body:
         'أنا أحمد، وبالنسبة لي المونتاج مش مجرد ترتيب لقطات، والـ Motion Graphics مش مجرد حركة. كل مشروع بيبدأ بفكرة، وتفصيلة صغيرة ممكن تغيّر طريقة وصولها للناس. بشتغل على أنواع مختلفة من الفيديوهات: من الـ Reels والإعلانات ومحتوى السوشيال ميديا، للفيديوهات الطويلة والـ Podcast والأفلام السينمائية والوثائقية. سواء المشروع محتاج إيقاع سريع يخطف الانتباه أو سرد بصري ياخد المشاهد في رحلة كاملة، بهتم بالتفاصيل في الصورة والحركة والصوت والـ Color Grading.',
@@ -535,10 +475,7 @@ export const TRANSLATIONS = {
       ],
     },
     projectsSection: {
-      eyebrow: '02 / أعمال مختارة',
       heading: 'مشاريع حقيقية وتنوّع في كل مجال.',
-      subtitle:
-        'الواجهة هنا بتركّز الأول على شغل المونتاج الحقيقي، أفلام الفعاليات والشركات، الإعلانات، المحتوى الطبي، الـ Color Grading، والـ Motion Graphics.',
       viewAll: 'شوف الأرشيف الكامل',
       viewCaseStudy: 'شوف تفاصيل المشروع',
       reelsLabel: 'مقاطع',
@@ -558,14 +495,12 @@ export const TRANSLATIONS = {
       },
     },
     colorGradingSection: {
-      eyebrow: 'COLOR GRADING SHOWCASE',
       heading: 'تصحيح الألوان والمعالجة البصرية',
       subtitle:
         'الألوان مش مجرد لمسة أخيرة؛ هي اللي بتحدد إحساس المشهد، وتوجّه عين المشاهد، وتدي كل لقطة هويتها البصرية.',
       note: 'مقارنات حقيقية قبل / بعد مع قراءات DaVinci Resolve Scopes — من غير أي تعديل مصطنع.',
     },
     servicesSection: {
-      eyebrow: '03 / الخدمات',
       heading: 'خدمات متكاملة لكل أنواع الفيديو.',
       subtitle:
         'مش نوع واحد من المحتوى — كل فورمات له أسلوب مونتاج وسرد وإيقاع خاص بيه عشان يوصل رسالته صح.',
@@ -644,7 +579,6 @@ export const TRANSLATIONS = {
       ],
     },
     workflowSection: {
-      eyebrow: '04 / طريقة الشغل',
       heading: 'إزاي بنشتغل مع بعض',
       subtitle:
         'خطوات مرنة وواضحة تناسب سواء مشروعك ريل سريع، حلقة Podcast كاملة، أو فيلم سينمائي للبراند.',
@@ -677,7 +611,6 @@ export const TRANSLATIONS = {
       ],
     },
     experienceSection: {
-      eyebrow: '05 / الخبرة',
       heading: 'المشوار المهني',
       subtitle: 'شغل فعلي وتعاون مستمر مع شركات ووكالات تسويق.',
       present: 'مستمر',
@@ -701,7 +634,6 @@ export const TRANSLATIONS = {
       ],
     },
     toolkitSection: {
-      eyebrow: '06 / الأدوات',
       heading: 'البرامج اللي بشتغل بيها',
       subtitle: 'الأدوات الأساسية اللي بعتمد عليها يومياً في المونتاج والحركة والتلوين.',
       tools: [
@@ -743,7 +675,6 @@ export const TRANSLATIONS = {
       ],
     },
     faqSection: {
-      eyebrow: '07 / أسئلة بتتكرر',
       heading: 'الأسئلة الشائعة',
       subtitle: 'إجابات سريعة وواضحة عشان تعرف كل حاجة قبل ما نبدأ مع بعض.',
       items: [
@@ -777,7 +708,7 @@ export const TRANSLATIONS = {
         },
         {
           q: 'إزاي أبدأ مشروع معاك؟',
-          a: 'ابعتلي من صفحة التواصل وحكيلي باختصار عن فكرتك ونوع الفيديو والمنصة اللي هينزل عليها. بعدها نتكلم ونحدد الخطوات الجاية مع بعض.',
+          a: 'تواصل معايا مباشرة على واتساب واحكيلي باختصار عن فكرتك ونوع الفيديو والمنصة اللي هينزل عليها. بعدها نتكلم ونحدد الخطوات الجاية مع بعض.',
         },
         {
           q: 'إيه المعلومات اللي محتاجها قبل ما نبدأ؟',
@@ -786,12 +717,9 @@ export const TRANSLATIONS = {
       ],
     },
     contactSection: {
-      eyebrow: '08 / خلينا نتعاون',
-      heading: 'لا أصنع مجرد فيديوهات، بل أصنع تجارب بصرية تحكي قصصًا.',
-      subtitle:
-        'عندك فكرة أو مشروع؟ سواء فيديو قصير، مشروع طويل، بودكاست، أو حكاية سينمائية، خلينا نتكلم ونشوف إزاي نحوله لتجربة بصرية مميزة.',
-      ctaPrimary: 'خلينا نبدأ مشروعك',
-      ctaSecondary: 'شوف أعمالي',
+      heading: 'خلّينا نتكلم عن مشروعك',
+      subtitle: 'عندك فكرة أو مشروع؟ تواصل معايا وخلّينا نناقش التفاصيل سوا.',
+      ctaPrimary: 'تواصل معي عبر واتساب',
     },
     footer: {
       statement:
@@ -799,32 +727,26 @@ export const TRANSLATIONS = {
       navigation: 'التنقل',
       connect: 'التواصل',
       phoneLabel: 'الهاتف',
-      whatsappCta: 'تواصل عبر واتساب',
       followMe: 'تابعني',
       socialLabels: {
         instagram: 'إنستجرام',
         linkedin: 'لينكدإن',
         tiktok: 'تيك توك',
         facebook: 'فيسبوك',
-        whatsapp: 'واتساب',
+        vimeo: 'فيميو',
       },
       domainLabel: 'الموقع',
-      rights: 'جميع الحقوق محفوظة.',
-      builtNote: 'بورتفوليو ثنائي اللغة · عربي / EN',
       socialPending: '',
     },
     aboutPage: {
-      eyebrow: 'عن أحمد نجدي',
       title: 'كل مشروع له إيقاعه وحكايته وتفاصيله.',
       lead:
         'أنا أحمد، Video Editor وMotion Graphics Designer. بشتغل على الفيديوهات القصيرة والطويلة، الـ Podcast، الأفلام السينمائية والوثائقية، الإعلانات، ومحتوى السوشيال ميديا.',
-      philosophyEyebrow: 'طريقتي في المونتاج',
       philosophyTitle: 'المونتاج مش مجرد ترتيب لقطات — هو فن توصيل الإحساس والفكرة.',
       philosophyParagraphs: [
         'الريلز ومحتوى السوشيال ميديا محتاج بداية قوية وإيقاع سريع يشد الانتباه من أول ثانية. الفيديوهات الطويلة وYouTube محتاجة سرد متماسك واستمرارية تخلي المشاهد يكمّل، والـ Podcast محتاج حوار طبيعي وتقطيع ذكي مريح للعين والأذن.',
         'أما الإعلانات والأفلام السينمائية والوثائقية فتركيزها على الأجواء، التفاصيل، الـ Sound Design، والـ Color Grading عشان تطلع الصورة متكاملة ولها شخصية خاصة بيها.',
       ],
-      approachEyebrow: 'أسلوب الشغل',
       approachTitle: 'مناسب للبراندات وصنّاع المحتوى وفرق الإنتاج.',
       approachItems: [
         {
@@ -854,7 +776,6 @@ export const TRANSLATIONS = {
       ],
     },
     projectsPage: {
-      eyebrow: 'أرشيف الأعمال',
       title: 'مشاريع وحملات مختارة',
       subtitle:
         'مجموعة حقيقية بتضم أفلام الفعاليات والشركات، إعلانات السيارات، المحتوى الطبي، مقارنات Color Grading، Motion Graphics، ومحتوى السوشيال ميديا.',
@@ -887,48 +808,17 @@ export const TRANSLATIONS = {
       fullscreen: 'ملء الشاشة',
     },
     contactPage: {
-      eyebrow: 'تواصل معايا',
-      title: 'خلينا نبدأ مشروعك',
+      title: 'خلّينا نتكلم عن مشروعك',
       subtitle:
-        'احكيلي عن مشروعك — سواء فيديو قصير، فيديو طويل، Podcast، برومو فعالية، أو Motion Graphics — وهرد عليك بالخطوات الجاية والتوافر.',
-      form: {
-        name: 'الاسم الكامل',
-        namePlaceholder: 'اسمك',
-        email: 'البريد الإلكتروني',
-        emailPlaceholder: 'you@company.com',
-        company: 'الشركة / البراند (اختياري)',
-        companyPlaceholder: 'اسم الشركة أو البراند',
-        projectType: 'نوع المشروع',
-        projectTypes: [
-          'مونتاج الفيديو والمعالجة النهائية',
-          'مونتاج Podcast أو فيديو طويل',
-          'فيلم سينمائي / وثائقي / إعلان',
-          'باقة Reels للسوشيال ميديا',
-          'Motion Graphics وأنيميشن',
-          'Color Grading وتقفيل نهائي',
-          'حاجة تانية',
-        ],
-        message: 'تفاصيل المشروع',
-        messagePlaceholder: 'احكيلي عن الفكرة، نوع الفيديو، المنصة المستهدفة، وأي مراجع حابب تشاركها...',
-        submit: 'متابعة عبر واتساب',
-        whatsappHint: 'هيفتح معاك واتساب والرسالة جاهزة للمراجعة والإرسال.',
-        whatsappReadyTitle: 'رسالتك جاهزة داخل واتساب',
-        whatsappReadyBody:
-          'جهّزنالك تفاصيل مشروعك وفتحناها في واتساب. راجع الرسالة واضغط إرسال بنفسك داخل واتساب — الرسالة ما اتبعتتش تلقائياً.',
-        whatsappOpenAgain: 'افتح واتساب تاني',
-        errorTitle: 'راجع البيانات من فضلك',
-        validationName: 'اكتب اسمك من فضلك (حرفين على الأقل).',
-        validationEmail: 'اكتب بريد إلكتروني صحيح.',
-        validationMessage: 'اكتب نبذة بسيطة عن المشروع (10 حروف على الأقل).',
-      },
-      infoTitle: 'معلومات سريعة',
+        'عندك فكرة أو مشروع؟ تواصل معايا مباشرة على واتساب وخلّينا نناقش التفاصيل سوا.',
+      ctaPrimary: 'تواصل معي عبر واتساب',
+      infoTitle: 'طرق تانية للتواصل',
       infoItems: [
         { label: 'الموقع', value: 'ahmednagdy.online' },
         { label: 'التوافر', value: 'متاح للفريلانس والتعاون مع الوكالات' },
         { label: 'اللغات', value: 'العربية والإنجليزية' },
       ],
       socialTitle: 'حسابات التواصل',
-      socialNote: '',
     },
     notFound: {
       code: '404',

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Palette, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageProvider';
 import { Reveal } from '@/components/Reveal';
 import { VideoPlayer } from '@/components/VideoPlayer';
@@ -70,11 +70,12 @@ export function ColorGradingSection() {
   return (
     <section
       id="color-grading"
-      className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.07] bg-[#101827]/35 py-24 lg:py-32"
+      className="relative scroll-mt-24 overflow-hidden border-t border-edge/10 bg-bg-secondary/45 py-24 transition-colors duration-300 lg:py-32"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 start-[-8%] h-[380px] w-[480px] rounded-full bg-accent-primary/12 blur-[130px]"
+        style={{ opacity: 'var(--ambient-glow-soft)' }}
+        className="pointer-events-none absolute -bottom-24 start-[-8%] h-[380px] w-[480px] rounded-full bg-accent-primary blur-[130px]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
@@ -82,17 +83,13 @@ export function ColorGradingSection() {
           {/* Left: Info + 4 Real Grading Breakdown Selectors */}
           <div className="lg:col-span-7">
             <Reveal>
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] text-accent-secondary">
-                <Palette className="h-3.5 w-3.5" />
-                <span>{t.colorGradingSection.eyebrow}</span>
-              </div>
-              <h2 className="font-display mt-3 text-[clamp(2rem,4.2vw,3.4rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+              <h2 className="font-display text-[clamp(2rem,4.1vw,3.35rem)] font-bold text-ink-primary">
                 {t.colorGradingSection.heading}
               </h2>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
                 {t.colorGradingSection.subtitle}
               </p>
-              <p className="mt-3 font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase">
+              <p className="mt-3 font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase">
                 {t.colorGradingSection.note}
               </p>
             </Reveal>
@@ -105,13 +102,13 @@ export function ColorGradingSection() {
                     key={reel.id}
                     type="button"
                     onClick={() => setActiveIdx(idx)}
-                    className={`group flex items-center gap-3.5 rounded-sm border p-3 text-start transition-all duration-300 ${
+                    className={`group flex items-center gap-3.5 rounded-xl border p-3 text-start transition-all duration-300 ${
                       isActive
-                        ? 'border-accent-primary bg-accent-primary/12'
-                        : 'border-white/[0.09] bg-[#080B12]/70 hover:border-accent-secondary/45 hover:bg-[#101827]/70'
+                        ? 'border-accent-primary bg-accent-primary/12 shadow-[0_12px_28px_-20px_rgba(37,99,235,0.45)]'
+                        : 'liquid-glass-card'
                     }`}
                   >
-                    <div className="relative h-20 w-14 shrink-0 overflow-hidden rounded-sm bg-[#080B12]">
+                    <div className="relative h-20 w-14 shrink-0 overflow-hidden rounded-lg bg-[#080B12]">
                       <img
                         src={getPosterSrc(reel.slug)}
                         alt={reel.title[locale]}
@@ -129,14 +126,14 @@ export function ColorGradingSection() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="truncate font-mono text-[9px] tracking-[0.12em] text-accent-secondary uppercase">
+                        <span className="truncate font-mono text-[9px] tracking-[0.1em] text-accent-secondary uppercase">
                           {reel.tag[locale]}
                         </span>
                         <span dir="ltr" className="shrink-0 font-mono text-[10px] text-ink-muted">
                           {reel.duration}
                         </span>
                       </div>
-                      <p className="mt-1.5 line-clamp-2 text-xs font-semibold leading-snug text-white">
+                      <p className="mt-1.5 line-clamp-2 text-xs font-semibold leading-snug text-ink-primary">
                         {reel.title[locale]}
                       </p>
                     </div>
@@ -149,8 +146,8 @@ export function ColorGradingSection() {
           {/* Right: Active Grading Video Viewer */}
           <div className="mx-auto w-full max-w-[330px] lg:col-span-5 lg:ms-auto">
             <Reveal delay={0.08}>
-              <div className="hud-corners rounded-sm border border-white/12 bg-[#080B12]/80 p-2.5 backdrop-blur-sm">
-                <div className="mb-2 flex items-center justify-between gap-2 px-1 font-mono text-[9px] tracking-[0.14em] text-ink-secondary">
+              <div className="liquid-glass-card hud-corners rounded-xl p-2.5">
+                <div className="mb-2 flex items-center justify-between gap-2 px-1 font-mono text-[9px] tracking-[0.12em] text-ink-secondary">
                   <span className="truncate text-accent-secondary">{active.tag[locale]}</span>
                   <span dir="ltr" className="shrink-0">{active.duration} · 9:16</span>
                 </div>
@@ -159,7 +156,7 @@ export function ColorGradingSection() {
                   aspect="9:16"
                   title={active.title[locale]}
                 />
-                <p className="mt-2.5 px-1 text-xs font-medium text-white/90">
+                <p className="mt-2.5 px-1 text-xs font-medium text-ink-primary/90">
                   {active.title[locale]}
                 </p>
               </div>
